@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bion22drs1tcq" path="res://scripts/main_menu.gd" id="1_menu"]
 [ext_resource type="AudioStream" uid="uid://dky02j2xf7q2p" path="res://music/No More Magic.mp3" id="2_music"]
+[ext_resource type="Texture2D" uid="uid://d1gtc4w2dpkio" path="res://assets/parallaxBackground/forest.jpeg" id="3_bqqt6"]
 
 [node name="MainMenu" type="Control" unique_id=217502792]
 layout_mode = 3
@@ -12,14 +13,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1759037341]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.09, 0.11, 0.2, 1)
+[node name="Background" type="Sprite2D" parent="." unique_id=1589452751]
+position = Vector2(220, 333)
+texture = ExtResource("3_bqqt6")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1577751421]
 layout_mode = 1
