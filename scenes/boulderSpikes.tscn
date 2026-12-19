@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bywvtaeqvycqe"]
+
+[ext_resource type="Texture2D" uid="uid://qrtmytf4p5cv" path="res://assets/items/boulderSpikes.png" id="1_ngcum"]
+
+[node name="TrapBalance" type="Node2D" unique_id=964882313]
+
+[node name="Weight" type="RigidBody2D" parent="." unique_id=1738025841]
+position = Vector2(0, 216)
+
+[node name="Sprite2D" type="Sprite2D" parent="Weight" unique_id=400798389]
+position = Vector2(-1.0000019, 0.9999943)
+scale = Vector2(0.33298323, 0.30223885)
+texture = ExtResource("1_ngcum")
+
+[node name="Hook" type="StaticBody2D" parent="." unique_id=1615790638]
+position = Vector2(-1, 0)
+
+[node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=69263862]
+node_a = NodePath("../Hook")
+node_b = NodePath("../Weight")
