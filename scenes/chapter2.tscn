@@ -3282,6 +3282,7 @@ position = Vector2(-120.517136, 9.3608055)
 freeze = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Trap/Hook/Weight" unique_id=1658134022]
+z_index = 2
 position = Vector2(-71.12598, 8.129934)
 scale = Vector2(0.1492986, 0.16315836)
 texture = ExtResource("12_arbkd")

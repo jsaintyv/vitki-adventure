@@ -6,9 +6,11 @@ extends CharacterBody2D
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 const CRATE_SCENE = preload("res://scenes/crate.tscn")
+const FIREBALL_SCENE = preload("res://scenes/fireball.tscn")
 var killed = false
 var casting = false
 var cast_key_was_pressed = false
+var fireball_key_was_pressed = false
 var cast_timer: Timer
 var pending_crate: RigidBody2D
 
@@ -64,6 +66,13 @@ func spawn_crate() -> void:
 		casting_anim.visible = false
 	)
 
+func spawn_fireball() -> void:
+	var fireball = FIREBALL_SCENE.instantiate()
+	var dir := (get_global_mouse_position() - global_position).normalized()
+	fireball.global_position = global_position + dir * 40.0
+	fireball.launch(dir)
+	get_parent().add_child(fireball)
+
 func _physics_process(delta: float) -> void:
 	if killed:
 		velocity = Vector2.ZERO
@@ -97,6 +106,12 @@ func _physics_process(delta: float) -> void:
 		cast_timer.start()
 		spawn_crate()
 	cast_key_was_pressed = cast_pressed
+
+	# Handle fireball (key E): launch a fireball toward the mouse
+	var fireball_pressed := Input.is_key_pressed(KEY_E)
+	if fireball_pressed and not fireball_key_was_pressed:
+		spawn_fireball()
+	fireball_key_was_pressed = fireball_pressed
 
 	if casting:
 		velocity.x = move_toward(velocity.x, 0, SPEED)

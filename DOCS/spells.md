@@ -22,3 +22,25 @@ player casts a new crate (key **T**), any previously casted crate is despawned.
 - `scripts/player.gd` — `spawn_crate()`, `despawn_crate()`, `get_casted_node()`.
 - `scenes/crate.tscn` — contains the `Casting` AnimatedSprite2D (hidden by
   default) with the `casting` animation.
+
+## Fireball (key E)
+
+Pressing **E** launches a fireball from the player toward the mouse cursor.
+
+### How it works
+
+- The fireball travels in a straight line at `SPEED` in the direction of
+  `get_global_mouse_position()` and is rotated to face that direction.
+- It is spawned 40 px away from the player and added directly to the current
+  level (not under `casted`, so casting a crate does not despawn fireballs,
+  and multiple fireballs can be active at once).
+- On contact (`Area2D.body_entered`), the fireball is destroyed. If the body
+  is an enemy `CharacterBody2D` (anything but the `Player`), it is killed via
+  `setKilled()` when available, otherwise freed.
+- The fireball also despawns after `MAX_LIFETIME` seconds (3 s).
+
+### Implementation notes
+
+- `scripts/player.gd` — `spawn_fireball()`, edge-detected on `KEY_E`.
+- `scripts/fireball.gd` — movement, rotation, lifetime timer, hit handling.
+- `scenes/fireball.tscn` — Node2D root with `FireballSprite` and `Area2D`.

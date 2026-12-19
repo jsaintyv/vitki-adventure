@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bsv44q78hf16d"]
+
+[ext_resource type="Script" uid="uid://bexaul2uf1ch1" path="res://scripts/fireball.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bq0dvd4qo5b67" path="res://assets/magic/fireball.png" id="2_3s14c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gl40"]
+atlas = ExtResource("2_3s14c")
+region = Rect2(0, 0, 128, 74)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cb14k"]
+atlas = ExtResource("2_3s14c")
+region = Rect2(128, 0, 128, 74)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7kba2"]
+atlas = ExtResource("2_3s14c")
+region = Rect2(256, 0, 128, 74)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_43lgj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gl40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cb14k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7kba2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vqoxj"]
+radius = 4.1231055
+
+[node name="Fireball" type="Node2D" unique_id=1608360638]
+script = ExtResource("1_script")
+
+[node name="FireballSprite" type="AnimatedSprite2D" parent="." unique_id=2040111929]
+position = Vector2(3.8146973e-06, -1.9073486e-06)
+scale = Vector2(0.34375, 0.24324325)
+sprite_frames = SubResource("SpriteFrames_43lgj")
+frame_progress = 0.48275834
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2096737736]
+position = Vector2(13, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=797048209]
+position = Vector2(-5, 0)
+shape = SubResource("CircleShape2D_vqoxj")
