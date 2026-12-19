@@ -38,6 +38,10 @@ Pressing **E** launches a fireball from the player toward the mouse cursor.
   is an enemy `CharacterBody2D` (anything but the `Player`), it is killed via
   `setKilled()` when available, otherwise freed.
 - The fireball also despawns after `MAX_LIFETIME` seconds (3 s).
+- Chapter 2 trap: if the fireball hits the body owning a `CuteRopeDetection`
+  shape (`Trap/HookRope`), the `Trap/Hook/WeightBoulder` RigidBody2D is
+  unfreezed (`freeze = false`, `sleeping = false`). The `Trap/Hook/PinJoint2D`
+  is kept on purpose: the boulder then swings from the hook like a pendulum.
 
 ### Implementation notes
 

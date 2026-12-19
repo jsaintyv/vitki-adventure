@@ -3191,6 +3191,13 @@ sources/2 = SubResource("TileSetAtlasSource_l36sk")
 [sub_resource type="CircleShape2D" id="CircleShape2D_arbkd"]
 radius = 34.40929
 
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_1gl40"]
+a = Vector2(108.921814, -16.1568)
+b = Vector2(4.747528, 5.143982)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_48stv"]
+size = Vector2(69.91665, 9.724976)
+
 [node name="Chapter2" type="Node2D" unique_id=669277460]
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=812881502]
@@ -3247,9 +3254,8 @@ offset_left = -127.0
 offset_top = -76.0
 offset_right = 112.0
 offset_bottom = -21.0
-text = "Press T to cast a crate
-
-Echap to display menu "
+text = "Press E to cast a fireball
+and cut the rope"
 resize_font_to_fit = true
 
 [node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=1786041116]
@@ -3274,24 +3280,23 @@ rotation = -0.076462984
 [node name="PinJoint2D" type="PinJoint2D" parent="Trap/Hook" unique_id=1690942395]
 position = Vector2(2.214569, 0.3092575)
 node_a = NodePath("..")
-node_b = NodePath("../Weight")
+node_b = NodePath("../WeightBoulder")
 motor_target_velocity = 0.055850536
 
-[node name="Weight" type="RigidBody2D" parent="Trap/Hook" unique_id=676258056]
-position = Vector2(-120.517136, 9.3608055)
-freeze = true
+[node name="WeightBoulder" type="RigidBody2D" parent="Trap/Hook" unique_id=676258056]
+position = Vector2(-119.520065, 9.437191)
 
-[node name="Sprite2D" type="Sprite2D" parent="Trap/Hook/Weight" unique_id=1658134022]
+[node name="Sprite2D" type="Sprite2D" parent="Trap/Hook/WeightBoulder" unique_id=1658134022]
 z_index = 2
 position = Vector2(-71.12598, 8.129934)
 scale = Vector2(0.1492986, 0.16315836)
 texture = ExtResource("12_arbkd")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Trap/Hook/Weight" unique_id=554838076]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trap/Hook/WeightBoulder" unique_id=554838076]
 position = Vector2(-73.340546, 7.820692)
 shape = SubResource("CircleShape2D_arbkd")
 
-[node name="ChainSprite" type="Sprite2D" parent="Trap/Hook/Weight" unique_id=402033113]
+[node name="ChainSprite" type="Sprite2D" parent="Trap/Hook/WeightBoulder" unique_id=402033113]
 position = Vector2(36.762848, -2.7816048)
 rotation = -1.6473395
 scale = Vector2(0.1049783, 0.1201599)
@@ -3306,3 +3311,11 @@ position = Vector2(76.999115, -9.558319)
 rotation = -1.7725399
 scale = Vector2(0.23886682, 0.40501586)
 texture = ExtResource("14_48stv")
+
+[node name="CuteRopeDetection" type="CollisionShape2D" parent="Trap/HookRope" unique_id=1659015725]
+shape = SubResource("SegmentShape2D_1gl40")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trap/HookRope" unique_id=1722938903]
+position = Vector2(172.33897, 8.322977)
+rotation = -0.74460626
+shape = SubResource("RectangleShape2D_48stv")

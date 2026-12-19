@@ -33,4 +33,12 @@ func _on_body_entered(body: Node2D) -> void:
 			body.setKilled()
 		else:
 			body.queue_free()
+	elif body.get_node_or_null("CuteRopeDetection") != null:
+		# Chapter 2 trap: hitting the rope releases the WeightBoulder
+		var boulder: RigidBody2D = body.get_node_or_null("../Hook/WeightBoulder")
+		if boulder != null:
+			# Keep the PinJoint2D: once unfreezed, the boulder swings on it
+			boulder.freeze = false
+			boulder.sleeping = false
+			body.queue_free()
 	queue_free()
