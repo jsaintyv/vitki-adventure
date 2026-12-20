@@ -73,6 +73,7 @@ animations = [{
 [node name="Crate" type="Node2D" unique_id=57473747]
 
 [node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=407940817]
+mass = 5.0
 linear_damp = 2.0
 
 [node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=852520546]
