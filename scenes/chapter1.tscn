@@ -13,6 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://dky02j2xf7q2p" path="res://music/No More Magic.mp3" id="9_yt43p"]
 [ext_resource type="PackedScene" uid="uid://coq16cpgjff2j" path="res://scenes/slime.tscn" id="10_dywwg"]
 [ext_resource type="Script" uid="uid://c6afhnqvxcpwf" path="res://scripts/exitChapter1.gd" id="11_73gsc"]
+[ext_resource type="PackedScene" uid="uid://bdv3stnsv48vy" path="res://scenes/mana.tscn" id="14_2ujgs"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bswci"]
 texture = ExtResource("3_o828x")
@@ -2305,5 +2306,10 @@ script = ExtResource("11_73gsc")
 
 [node name="Exit" type="CollisionShape2D" parent="Area2D" unique_id=1079579852]
 shape = SubResource("RectangleShape2D_b1q2x")
+
+[node name="AllManas" type="Node2D" parent="." unique_id=17352928]
+
+[node name="Mana" parent="AllManas" unique_id=928729721 instance=ExtResource("14_2ujgs")]
+position = Vector2(-1287, 73)
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

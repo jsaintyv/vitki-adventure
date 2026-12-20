@@ -7,7 +7,7 @@ extends Area2D
 
 func _on_body_entered(body: Node2D) -> void:
 	if sprite.visible:
-		print("1 more!")
+		print("1 gold!")
 		game_manager.add_gold()
 		pickup_sound.play()
 		sprite.visible = false

@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @onready var sprite = $AnimatedSprite2D
 @onready var jump_sound: AudioStreamPlayer2D = $JumpSound
+@onready var game_manager: Node = %GameManager
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
@@ -67,6 +68,7 @@ func spawn_crate() -> void:
 	)
 
 func spawn_fireball() -> void:
+	game_manager.dec_mana()
 	var fireball = FIREBALL_SCENE.instantiate()
 	var dir := (get_global_mouse_position() - global_position).normalized()
 	fireball.global_position = global_position + dir * 40.0
@@ -100,16 +102,17 @@ func _physics_process(delta: float) -> void:
 
 	# Handle cast (key T): spawn a crate in front of the player
 	var cast_pressed := Input.is_key_pressed(KEY_T)
-	if cast_pressed and not cast_key_was_pressed and not casting:
+	if cast_pressed and not cast_key_was_pressed and not casting and game_manager.mana > 0:
 		casting = true
 		sprite.play("cast")
 		cast_timer.start()
 		spawn_crate()
+		game_manager.dec_mana()
 	cast_key_was_pressed = cast_pressed
 
 	# Handle fireball (key E): launch a fireball toward the mouse
 	var fireball_pressed := Input.is_key_pressed(KEY_E)
-	if fireball_pressed and not fireball_key_was_pressed:
+	if fireball_pressed and not fireball_key_was_pressed and game_manager.mana > 0:
 		spawn_fireball()
 	fireball_key_was_pressed = fireball_pressed
 
