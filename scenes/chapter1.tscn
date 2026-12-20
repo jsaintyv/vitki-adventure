@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dke1xx3crjgvh" path="res://scenes/gold2.tscn" id="8_ycfrv"]
 [ext_resource type="AudioStream" uid="uid://dky02j2xf7q2p" path="res://music/No More Magic.mp3" id="9_yt43p"]
 [ext_resource type="PackedScene" uid="uid://coq16cpgjff2j" path="res://scenes/slime.tscn" id="10_dywwg"]
-[ext_resource type="Script" uid="uid://c6afhnqvxcpwf" path="res://scenes/exitChapter1.gd" id="11_73gsc"]
+[ext_resource type="Script" uid="uid://c6afhnqvxcpwf" path="res://scripts/exitChapter1.gd" id="11_73gsc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bswci"]
 texture = ExtResource("3_o828x")

@@ -4,10 +4,13 @@ extends Area2D
 
 
 func _on_body_entered(body: Node2D) -> void:
-	print(body)
-	if body.name == "Player":
-		body.setKilled()
-	timer.start()
+	print(body)	
+	if body.name == "Player": 
+		if not body.killed:
+			body.setKilled()		
+			timer.start()
+		
 	  
 func _on_timer_timeout() -> void:
 	get_tree().reload_current_scene()	
+	
