@@ -1,5 +1,106 @@
 [gd_scene format=3 uid="uid://7t7aljdg2n61"]
 
+[ext_resource type="Texture2D" uid="uid://ck8xle4mesp8q" path="res://assets/uxComponents/mana_spheres_anim.png" id="1_53ool"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2nnbt"]
+atlas = ExtResource("1_53ool")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dhmqu"]
+atlas = ExtResource("1_53ool")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2bf2i"]
+atlas = ExtResource("1_53ool")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tot0k"]
+atlas = ExtResource("1_53ool")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nfg6k"]
+atlas = ExtResource("1_53ool")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vh56d"]
+atlas = ExtResource("1_53ool")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rlxrb"]
+atlas = ExtResource("1_53ool")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8o2st"]
+atlas = ExtResource("1_53ool")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2ptxn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2nnbt")
+}],
+"loop": 1,
+"name": &"load0",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dhmqu")
+}],
+"loop": 1,
+"name": &"load1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2bf2i")
+}],
+"loop": 1,
+"name": &"load2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tot0k")
+}],
+"loop": 1,
+"name": &"load3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nfg6k")
+}],
+"loop": 1,
+"name": &"load4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vh56d")
+}],
+"loop": 1,
+"name": &"load5",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rlxrb")
+}],
+"loop": 1,
+"name": &"load6",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8o2st")
+}],
+"loop": 1,
+"name": &"load7",
+"speed": 5.0
+}]
+
 [node name="GameUX" type="CanvasLayer" unique_id=2056034661]
 
 [node name="GoldScore" type="Label" parent="." unique_id=610142953]
@@ -12,3 +113,8 @@ grow_horizontal = 0
 theme_override_colors/font_color = Color(0.43359375, 0.43359375, 0.43359375, 1)
 text = "Score"
 metadata/_edit_use_anchors_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1371816355]
+position = Vector2(1086, 111)
+sprite_frames = SubResource("SpriteFrames_2ptxn")
+animation = &"load0"
