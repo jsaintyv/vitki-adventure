@@ -12,6 +12,9 @@
 [ext_resource type="PackedScene" uid="uid://coq16cpgjff2j" path="res://scenes/slime.tscn" id="10_2y5yt"]
 [ext_resource type="PackedScene" uid="uid://dj57j4t3t74ac" path="res://scenes/crate.tscn" id="11_2os1m"]
 [ext_resource type="PackedScene" uid="uid://d0levelmenu1" path="res://scenes/level_menu.tscn" id="12_lvlmenu"]
+[ext_resource type="Texture2D" uid="uid://qrtmytf4p5cv" path="res://assets/items/boulderSpikes.png" id="13_6dial"]
+[ext_resource type="Texture2D" uid="uid://qxw0cvy0yhiv" path="res://assets/items/chain.png" id="14_7nomh"]
+[ext_resource type="Texture2D" uid="uid://e0us1wj2g30m" path="res://assets/items/rope.png" id="15_1s4pk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bswci"]
 texture = ExtResource("2_bswci")
@@ -2182,6 +2185,16 @@ sources/1 = SubResource("TileSetAtlasSource_rgmcq")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kebdr"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_x2xxo"]
+radius = 34.40929
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_2cbcq"]
+a = Vector2(98.52194, -21.527374)
+b = Vector2(4.747528, 5.143982)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_isj1j"]
+size = Vector2(17.99851, 8.860306)
+
 [node name="Level1" type="Node2D" unique_id=669277460]
 
 [node name="GameManager" type="Node" parent="." unique_id=1610087226]
@@ -2257,3 +2270,53 @@ position = Vector2(139, 57)
 [node name="Crate" parent="." unique_id=57473747 instance=ExtResource("11_2os1m")]
 
 [node name="LevelMenu" parent="." unique_id=900000001 instance=ExtResource("12_lvlmenu")]
+
+[node name="Trap" type="Node2D" parent="." unique_id=1115643493]
+position = Vector2(-375, -16)
+
+[node name="Hook" type="StaticBody2D" parent="Trap" unique_id=808590960]
+position = Vector2(736.00006, -150)
+rotation = -0.076462984
+
+[node name="PinJoint2D" type="PinJoint2D" parent="Trap/Hook" unique_id=705466415]
+position = Vector2(-0.9207792, -1.0734777)
+node_a = NodePath("..")
+node_b = NodePath("../WeightBoulder")
+motor_target_velocity = 0.055850536
+
+[node name="WeightBoulder" type="RigidBody2D" parent="Trap/Hook" unique_id=89404306]
+position = Vector2(-119.520065, 9.437191)
+
+[node name="Sprite2D" type="Sprite2D" parent="Trap/Hook/WeightBoulder" unique_id=874389503]
+z_index = 2
+position = Vector2(-71.12598, 8.129934)
+scale = Vector2(0.1492986, 0.16315836)
+texture = ExtResource("13_6dial")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trap/Hook/WeightBoulder" unique_id=948908068]
+position = Vector2(-73.340546, 7.820692)
+shape = SubResource("CircleShape2D_x2xxo")
+
+[node name="ChainSprite" type="Sprite2D" parent="Trap/Hook/WeightBoulder" unique_id=297379972]
+position = Vector2(36.762848, -2.7816048)
+rotation = -1.6473395
+scale = Vector2(0.1049783, 0.1201599)
+texture = ExtResource("14_7nomh")
+
+[node name="HookRope" type="StaticBody2D" parent="Trap" unique_id=1679425374]
+position = Vector2(424, -186)
+rotation = 0.74533796
+
+[node name="Sprite2D" type="Sprite2D" parent="Trap/HookRope" unique_id=2132340258]
+position = Vector2(76.999115, -9.558319)
+rotation = -1.7725399
+scale = Vector2(0.23886682, 0.40501586)
+texture = ExtResource("15_1s4pk")
+
+[node name="CuteRopeDetection" type="CollisionShape2D" parent="Trap/HookRope" unique_id=672220334]
+shape = SubResource("SegmentShape2D_2cbcq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trap/HookRope" unique_id=730758762]
+position = Vector2(163.2862, -2.9586792)
+rotation = -0.74460626
+shape = SubResource("RectangleShape2D_isj1j")

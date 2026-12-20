@@ -11,9 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://7t7aljdg2n61" path="res://scenes/game_ux.tscn" id="8_6tena"]
 [ext_resource type="AudioStream" uid="uid://dky02j2xf7q2p" path="res://music/No More Magic.mp3" id="10_iw5jy"]
 [ext_resource type="PackedScene" uid="uid://djo54m1cuvter" path="res://scenes/orc.tscn" id="11_l36sk"]
-[ext_resource type="Texture2D" uid="uid://qrtmytf4p5cv" path="res://assets/items/boulderSpikes.png" id="12_arbkd"]
-[ext_resource type="Texture2D" uid="uid://qxw0cvy0yhiv" path="res://assets/items/chain.png" id="13_7f4kk"]
-[ext_resource type="Texture2D" uid="uid://e0us1wj2g30m" path="res://assets/items/rope.png" id="14_48stv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bswci"]
 texture = ExtResource("4_gnl33")
@@ -3188,16 +3185,6 @@ sources/2 = SubResource("TileSetAtlasSource_l36sk")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kebdr"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_arbkd"]
-radius = 34.40929
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_1gl40"]
-a = Vector2(98.52194, -21.527374)
-b = Vector2(4.747528, 5.143982)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_48stv"]
-size = Vector2(17.99851, 8.860306)
-
 [node name="Chapter2" type="Node2D" unique_id=669277460]
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=812881502]
@@ -3267,56 +3254,3 @@ parameters/looping = true
 
 [node name="Orc" parent="." unique_id=209617963 instance=ExtResource("11_l36sk")]
 position = Vector2(728, 88)
-
-[node name="Hook" type="StaticBody2D" parent="." unique_id=1843493968]
-position = Vector2(275, -190)
-rotation = 3.7717838
-
-[node name="Trap" type="Node2D" parent="." unique_id=31989213]
-
-[node name="Hook" type="StaticBody2D" parent="Trap" unique_id=1157620855]
-position = Vector2(736.00006, -150)
-rotation = -0.076462984
-
-[node name="PinJoint2D" type="PinJoint2D" parent="Trap/Hook" unique_id=1690942395]
-position = Vector2(-0.9207792, -1.0734777)
-node_a = NodePath("..")
-node_b = NodePath("../WeightBoulder")
-motor_target_velocity = 0.055850536
-
-[node name="WeightBoulder" type="RigidBody2D" parent="Trap/Hook" unique_id=676258056]
-position = Vector2(-119.520065, 9.437191)
-
-[node name="Sprite2D" type="Sprite2D" parent="Trap/Hook/WeightBoulder" unique_id=1658134022]
-z_index = 2
-position = Vector2(-71.12598, 8.129934)
-scale = Vector2(0.1492986, 0.16315836)
-texture = ExtResource("12_arbkd")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Trap/Hook/WeightBoulder" unique_id=554838076]
-position = Vector2(-73.340546, 7.820692)
-shape = SubResource("CircleShape2D_arbkd")
-
-[node name="ChainSprite" type="Sprite2D" parent="Trap/Hook/WeightBoulder" unique_id=402033113]
-position = Vector2(36.762848, -2.7816048)
-rotation = -1.6473395
-scale = Vector2(0.1049783, 0.1201599)
-texture = ExtResource("13_7f4kk")
-
-[node name="HookRope" type="StaticBody2D" parent="Trap" unique_id=1799676530]
-position = Vector2(424, -186)
-rotation = 0.74533796
-
-[node name="Sprite2D" type="Sprite2D" parent="Trap/HookRope" unique_id=937118649]
-position = Vector2(76.999115, -9.558319)
-rotation = -1.7725399
-scale = Vector2(0.23886682, 0.40501586)
-texture = ExtResource("14_48stv")
-
-[node name="CuteRopeDetection" type="CollisionShape2D" parent="Trap/HookRope" unique_id=1659015725]
-shape = SubResource("SegmentShape2D_1gl40")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Trap/HookRope" unique_id=1722938903]
-position = Vector2(163.2862, -2.9586792)
-rotation = -0.74460626
-shape = SubResource("RectangleShape2D_48stv")
