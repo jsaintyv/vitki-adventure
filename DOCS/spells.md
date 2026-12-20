@@ -1,5 +1,55 @@
 # Spells
 
+## Mana: every spell costs 1 mana point
+
+Casting a spell (crate **T** or fireball **E**) consumes **1 mana point**. The
+player can hold at most **7 mana** (starts with **3**) and must collect mana
+pickups to cast spells. When mana reaches **0**, spells can no longer be cast
+until the player picks up more mana.
+
+### How it works
+
+- The mana counter lives in the **GameManager** (`var mana = 3`).
+- `dec_mana()` decrements mana (floored at 0) and refreshes the HUD; it is
+  called once per cast — in `spawn_crate()` and at the top of
+  `spawn_fireball()`.
+- Both cast inputs in `player.gd` are guarded by `game_manager.mana > 0`, so
+  with 0 mana the key press does nothing (no crate, no fireball).
+- `add_mana()` increments mana (capped at **7**) and refreshes the HUD.
+- Mana pickups are `Area2D` nodes (`scenes/mana.tscn`): on `body_entered`, if
+  the sprite is still visible, they call `add_mana()`, play a pickup sound,
+  hide the sprite, and free themselves when the sound finishes.
+- HUD: the `ManaSphere` AnimatedSprite2D in `GameUX` plays the animation
+  `"load" + str(mana)` (`load0` … `load7`), so the sphere visually empties and
+  fills with the counter.
+- **Persistence between chapters**: the GameManager is recreated on every scene
+  change, so the mana level is stored in the `Settings` autoload
+  (`saved_mana`). Only `save_mana()` writes it — called by each exit zone
+  (`exitChapter1/2/3.gd`) **before** `change_scene_to_file` — and
+  `GameManager._ready()` restores it, so the player enters a chapter with the
+  mana they had when leaving the previous one. Starting chapter 1 from the
+  main menu resets `Settings.saved_mana` to 3 (new run). `updateMana()` only
+  refreshes the HUD, it never saves.
+- **Death resets mana to the level-entry value**: `kill_zone.gd` reloads the
+  current scene on death, and since nothing writes `saved_mana` during a run,
+  the reload restores the mana the player had when entering the level —
+  collecting mana then dying does not accumulate.
+- `GameManager._ready()` restores mana then calls `updateMana()` via
+  `call_deferred`, because GameManager precedes GameUX in the scene tree and
+  the `ManaSphere` HUD is not ready yet at `_ready()` time.
+
+### Implementation notes
+
+- `scripts/game_manager.gd` — `mana`, `add_mana()`, `dec_mana()`, `updateMana()`, `_ready()` restore.
+- `scripts/settings.gd` — autoload holding `saved_mana` across chapter transitions.
+- `scripts/exitChapter1/2/3.gd` — `save_mana()` before each `change_scene_to_file`.
+- `scripts/main_menu.gd` — resets `saved_mana = 3` when starting chapter 1.
+- `scripts/kill_zone.gd` — reloads the scene on death, which restores the entry mana.
+- `scripts/player.gd` — `mana > 0` guards on KEY_T / KEY_E, `dec_mana()` calls.
+- `scripts/mana.gd` — pickup on `body_entered`, sound, `queue_free()`.
+- `scenes/mana.tscn` — Mana Area2D (circle shape, animated sprite, pickup sound).
+- `scenes/game_ux.tscn` — `ManaSphere` AnimatedSprite2D with `load0`–`load7`.
+
 ## Rule: one casted artifact at a time
 
 The player can only have **one casted crate** active at any moment. When the

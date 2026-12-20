@@ -5,6 +5,9 @@ const MUSIC_BUS_NAME := "Music"
 
 var music_volume: float = 1.0
 
+# Mana persistant entre les chapitres (autoload = jamais libéré par change_scene_to_file)
+var saved_mana: int = 3
+
 func _ready() -> void:
 	load_settings()
 	apply_music_volume()

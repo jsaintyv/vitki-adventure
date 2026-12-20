@@ -8,6 +8,13 @@ var mana = 3
 var goldScore: Label
 var manaSphere: AnimatedSprite2D
 
+func _ready() -> void:
+	mana = clampi(Settings.saved_mana, 0, 7)
+	print("Restored mana:" + str(mana))
+	# Defer: GameUX/ManaSphere may not be ready yet (GameManager precedes GameUX in the scene tree)
+	call_deferred("updateMana")
+	
+
 func add_gold():
 	golds += 1
 	print(golds)
@@ -19,6 +26,7 @@ func add_gold():
 		goldScore.text = "Gold " + str(golds)
 
 func updateMana():	
+	mana = clampi(mana, 0, 7)	
 	print(mana)
 	if manaSphere == null:
 		manaSphere = game_ux.get_node_or_null("ManaSphere")
@@ -38,3 +46,7 @@ func dec_mana():
 	if(mana > 0):
 		mana -= 1
 	updateMana()
+
+func save_mana() -> void:
+	Settings.saved_mana = clampi(mana, 0, 7)
+	print("Saved mana:" + str(mana))

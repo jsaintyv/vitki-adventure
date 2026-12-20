@@ -2312,4 +2312,10 @@ shape = SubResource("RectangleShape2D_b1q2x")
 [node name="Mana" parent="AllManas" unique_id=928729721 instance=ExtResource("14_2ujgs")]
 position = Vector2(-1287, 73)
 
+[node name="Mana2" parent="AllManas" unique_id=1116583704 instance=ExtResource("14_2ujgs")]
+position = Vector2(-1217, -45)
+
+[node name="Mana3" parent="AllManas" unique_id=1305150716 instance=ExtResource("14_2ujgs")]
+position = Vector2(-363, 79)
+
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
