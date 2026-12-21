@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://md8xo66rffj7"]
+
+[ext_resource type="Texture2D" uid="uid://cr2eva3ujyrqw" path="res://assets/lands/door.png" id="1_hpvv5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvdjg"]
+atlas = ExtResource("1_hpvv5")
+region = Rect2(0, 110, 110, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_83dcw"]
+atlas = ExtResource("1_hpvv5")
+region = Rect2(0, 220, 110, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_la1wf"]
+atlas = ExtResource("1_hpvv5")
+region = Rect2(0, 330, 110, 110)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_18pbm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvdjg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_83dcw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_la1wf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=1539584227]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=135114601]
+sprite_frames = SubResource("SpriteFrames_18pbm")
+frame = 2
+frame_progress = 0.26441252

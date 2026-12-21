@@ -77,7 +77,7 @@ animations = [{
 size = Vector2(15, 44)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_53ool"]
-size = Vector2(11, 13)
+size = Vector2(4.5, 13)
 
 [node name="Orc" type="CharacterBody2D" unique_id=209617963]
 collision_mask = 3
@@ -95,8 +95,12 @@ shape = SubResource("RectangleShape2D_1gl40")
 
 [node name="KillZone" parent="." unique_id=973510532 instance=ExtResource("3_nvs4g")]
 
+[node name="KZCollisiion2" type="CollisionShape2D" parent="KillZone" unique_id=1475222624]
+position = Vector2(-12, -14)
+shape = SubResource("RectangleShape2D_53ool")
+
 [node name="KZCollisiion" type="CollisionShape2D" parent="KillZone" unique_id=1478324928]
-position = Vector2(0, -13)
+position = Vector2(11.75, -14)
 shape = SubResource("RectangleShape2D_53ool")
 
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=187101780]

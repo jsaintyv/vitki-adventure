@@ -9,10 +9,11 @@
 [ext_resource type="Texture2D" uid="uid://61cblp5gf17j" path="res://assets/lands/forest.png" id="6_nc5vj"]
 [ext_resource type="PackedScene" uid="uid://crk2sdbp1mgmw" path="res://scenes/kill_zone.tscn" id="6_x5b35"]
 [ext_resource type="PackedScene" uid="uid://7t7aljdg2n61" path="res://scenes/game_ux.tscn" id="8_6tena"]
-[ext_resource type="PackedScene" uid="uid://dke1xx3crjgvh" path="res://scenes/gold2.tscn" id="10_arbkd"]
 [ext_resource type="AudioStream" uid="uid://dky02j2xf7q2p" path="res://music/No More Magic.mp3" id="10_iw5jy"]
+[ext_resource type="PackedScene" uid="uid://coq16cpgjff2j" path="res://scenes/slime.tscn" id="11_48stv"]
 [ext_resource type="PackedScene" uid="uid://djo54m1cuvter" path="res://scenes/orc.tscn" id="11_l36sk"]
 [ext_resource type="Script" uid="uid://cu5dvppje7pof" path="res://scripts/exitChapter2.gd" id="13_7f4kk"]
+[ext_resource type="PackedScene" uid="uid://bdv3stnsv48vy" path="res://scenes/mana.tscn" id="14_gnl33"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bswci"]
 texture = ExtResource("4_gnl33")
@@ -3261,7 +3262,6 @@ script = ExtResource("2_7f4kk")
 unique_name_in_owner = true
 z_index = 5
 position = Vector2(-361, 69)
-collision_layer = 3
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=566927551]
 position = Vector2(1, 0)
@@ -3301,18 +3301,6 @@ and cut the rope
 This level is in progress,  there is no exit"
 resize_font_to_fit = true
 
-[node name="Gold" parent="AllGolds" unique_id=96780042 instance=ExtResource("10_arbkd")]
-position = Vector2(670, 76)
-
-[node name="Gold2" parent="AllGolds" unique_id=817818287 instance=ExtResource("10_arbkd")]
-position = Vector2(967, 73)
-
-[node name="Gold3" parent="AllGolds" unique_id=63027277 instance=ExtResource("10_arbkd")]
-position = Vector2(616, 76)
-
-[node name="Gold4" parent="AllGolds" unique_id=1179739649 instance=ExtResource("10_arbkd")]
-position = Vector2(644, 76)
-
 [node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=1786041116]
 stream = ExtResource("10_iw5jy")
 autoplay = true
@@ -3321,7 +3309,13 @@ parameters/looping = true
 
 [node name="enemies" type="Node2D" parent="." unique_id=1208158583]
 
-[node name="Orc" parent="enemies" unique_id=209617963 instance=ExtResource("11_l36sk")]
+[node name="Slime" parent="enemies" unique_id=209617963 instance=ExtResource("11_48stv")]
+position = Vector2(331, 88)
+
+[node name="Orc3" parent="enemies" unique_id=1205788976 instance=ExtResource("11_l36sk")]
+position = Vector2(1537, 87)
+
+[node name="Orc" parent="enemies" unique_id=1363729058 instance=ExtResource("11_l36sk")]
 position = Vector2(728, 88)
 
 [node name="Orc2" parent="enemies" unique_id=1664118923 instance=ExtResource("11_l36sk")]
@@ -3334,5 +3328,16 @@ script = ExtResource("13_7f4kk")
 [node name="Exit" type="CollisionShape2D" parent="Areas2D" unique_id=447044157]
 position = Vector2(-7, -3)
 shape = SubResource("RectangleShape2D_48stv")
+
+[node name="Manas" type="Node" parent="." unique_id=1566134116]
+
+[node name="Mana" parent="Manas" unique_id=96780042 instance=ExtResource("14_gnl33")]
+position = Vector2(657, 79)
+
+[node name="Mana2" parent="Manas" unique_id=2113223491 instance=ExtResource("14_gnl33")]
+position = Vector2(979, 79)
+
+[node name="Mana3" parent="Manas" unique_id=1534823818 instance=ExtResource("14_gnl33")]
+position = Vector2(2693, 2)
 
 [connection signal="body_entered" from="Areas2D" to="Areas2D" method="_on_body_entered"]
