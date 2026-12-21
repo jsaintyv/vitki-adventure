@@ -1,6 +1,6 @@
 extends Node2D
 
-const SPEED = 600.0
+const SPEED = 300.0
 const MAX_LIFETIME = 3.0
 
 var direction := Vector2.RIGHT
@@ -26,6 +26,7 @@ func _physics_process(delta: float) -> void:
 	position += direction * SPEED * delta
 
 func _on_body_entered(body: Node2D) -> void:
+	print(body)
 	if body.name == "Player":
 		return
 	if body is CharacterBody2D:

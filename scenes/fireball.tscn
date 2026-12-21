@@ -33,7 +33,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vqoxj"]
-radius = 4.1231055
+radius = 7.0
 
 [node name="Fireball" type="Node2D" unique_id=1608360638]
 script = ExtResource("1_script")
@@ -48,5 +48,5 @@ frame_progress = 0.48275834
 position = Vector2(13, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=797048209]
-position = Vector2(-5, 0)
+position = Vector2(-9, 0)
 shape = SubResource("CircleShape2D_vqoxj")

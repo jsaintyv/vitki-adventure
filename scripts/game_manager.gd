@@ -10,6 +10,9 @@ var manaSphere: AnimatedSprite2D
 
 func _ready() -> void:
 	mana = clampi(Settings.saved_mana, 0, 7)
+	if(mana < 3):
+		# Player start with minimum of 3 mana
+		mana = 3
 	print("Restored mana:" + str(mana))
 	# Defer: GameUX/ManaSphere may not be ready yet (GameManager precedes GameUX in the scene tree)
 	call_deferred("updateMana")

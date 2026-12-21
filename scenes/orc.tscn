@@ -4,6 +4,18 @@
 [ext_resource type="Texture2D" uid="uid://bo6ej33iu0f2i" path="res://assets/characters/enemy.png" id="2_s5mlm"]
 [ext_resource type="PackedScene" uid="uid://crk2sdbp1mgmw" path="res://scenes/kill_zone.tscn" id="3_nvs4g"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_48uv6"]
+atlas = ExtResource("2_s5mlm")
+region = Rect2(640, 640, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_33ppp"]
+atlas = ExtResource("2_s5mlm")
+region = Rect2(768, 640, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sab3t"]
+atlas = ExtResource("2_s5mlm")
+region = Rect2(896, 640, 128, 128)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_hu8b3"]
 atlas = ExtResource("2_s5mlm")
 region = Rect2(0, 128, 128, 128)
@@ -28,6 +40,20 @@ region = Rect2(512, 128, 128, 128)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_48uv6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_33ppp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sab3t")
+}],
+"loop": 0,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_hu8b3")
 }, {
 "duration": 1.0,
@@ -47,11 +73,11 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
-radius = 2.236068
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1gl40"]
+size = Vector2(15, 44)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_e3sih"]
-radius = 10.049875
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_53ool"]
+size = Vector2(11, 13)
 
 [node name="Orc" type="CharacterBody2D" unique_id=209617963]
 collision_mask = 3
@@ -62,20 +88,19 @@ position = Vector2(3.0000005, -18)
 scale = Vector2(0.4472656, 0.5449219)
 sprite_frames = SubResource("SpriteFrames_fd6lc")
 autoplay = "default"
-frame_progress = 0.022246761
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1478324930]
-position = Vector2(0, 6)
-shape = SubResource("CircleShape2D_body")
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_1gl40")
 
 [node name="KillZone" parent="." unique_id=973510532 instance=ExtResource("3_nvs4g")]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=1478324928]
-position = Vector2(0, -12)
-shape = SubResource("CircleShape2D_e3sih")
+[node name="KZCollisiion" type="CollisionShape2D" parent="KillZone" unique_id=1478324928]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_53ool")
 
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=187101780]
-target_position = Vector2(6, 0)
+target_position = Vector2(10, 0)
 
 [node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1752297921]
-target_position = Vector2(-5, 0)
+target_position = Vector2(-11, 0)

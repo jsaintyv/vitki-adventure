@@ -117,6 +117,6 @@ metadata/_edit_use_anchors_ = true
 [node name="ManaSphere" type="AnimatedSprite2D" parent="." unique_id=1371816355]
 position = Vector2(1086, 111)
 sprite_frames = SubResource("SpriteFrames_2ptxn")
-animation = &"load3"
+animation = &"load5"
 autoplay = "load3"
-frame_progress = 0.2925117
+frame_progress = 0.67498034
