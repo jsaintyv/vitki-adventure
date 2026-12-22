@@ -12,11 +12,11 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if game_manager.exitKey and not exitInProgress:		
-		exitInProgress = true
-		door_sprite.sprite_frames.set_animation_loop("default", false)
-		door_sprite.play()
-		timer.start()
+		exitInProgress = true		
 		%GameManager.save_mana()
+		door_sprite.play("default")
+		timer.start()
+		
 
 func _on_timer_timeout() -> void:
 	var scene = get_meta("next_scene")

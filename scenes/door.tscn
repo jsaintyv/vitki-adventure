@@ -3,31 +3,31 @@
 [ext_resource type="Texture2D" uid="uid://cr2eva3ujyrqw" path="res://assets/lands/door.png" id="1_hpvv5"]
 [ext_resource type="Script" uid="uid://dckotm2w5abwo" path="res://scripts/closedDoor.gd" id="1_uvdjg"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_la1wf"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvdjg"]
 atlas = ExtResource("1_hpvv5")
-region = Rect2(0, 330, 110, 110)
+region = Rect2(0, 110, 110, 110)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_83dcw"]
 atlas = ExtResource("1_hpvv5")
 region = Rect2(0, 220, 110, 110)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_uvdjg"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_la1wf"]
 atlas = ExtResource("1_hpvv5")
-region = Rect2(0, 110, 110, 110)
+region = Rect2(0, 330, 110, 110)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_18pbm"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_la1wf")
+"texture": SubResource("AtlasTexture_uvdjg")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_83dcw")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_uvdjg")
+"texture": SubResource("AtlasTexture_la1wf")
 }],
-"loop": 2,
+"loop": 0,
 "name": &"default",
 "speed": 3.0
 }]
@@ -40,8 +40,6 @@ script = ExtResource("1_uvdjg")
 
 [node name="DoorSprite" type="AnimatedSprite2D" parent="." unique_id=135114601]
 sprite_frames = SubResource("SpriteFrames_18pbm")
-frame = 2
-frame_progress = 0.09479704
 
 [node name="Area2D" type="Area2D" parent="." unique_id=60693325]
 
@@ -50,7 +48,7 @@ position = Vector2(0, 18)
 shape = SubResource("RectangleShape2D_uvdjg")
 
 [node name="Timer" type="Timer" parent="." unique_id=1007000512]
-wait_time = 3.0
+wait_time = 2.0
 
 [connection signal="animation_finished" from="DoorSprite" to="." method="_on_door_sprite_animation_finished"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
