@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cr2eva3ujyrqw" path="res://assets/lands/door.png" id="1_hpvv5"]
 [ext_resource type="Script" uid="uid://dckotm2w5abwo" path="res://scripts/closedDoor.gd" id="1_uvdjg"]
+[ext_resource type="AudioStream" uid="uid://c6x5nbvlgb7fl" path="res://sound/sfx/ui/click2.ogg" id="3_83dcw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uvdjg"]
 atlas = ExtResource("1_hpvv5")
@@ -49,6 +50,9 @@ shape = SubResource("RectangleShape2D_uvdjg")
 
 [node name="Timer" type="Timer" parent="." unique_id=1007000512]
 wait_time = 2.0
+
+[node name="DoorOpen" type="AudioStreamPlayer2D" parent="." unique_id=1634999204]
+stream = ExtResource("3_83dcw")
 
 [connection signal="animation_finished" from="DoorSprite" to="." method="_on_door_sprite_animation_finished"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

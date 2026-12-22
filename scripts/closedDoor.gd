@@ -4,6 +4,7 @@ extends Node2D
 @onready var area: Area2D = $Area2D
 @onready var door_sprite: AnimatedSprite2D = $DoorSprite
 @onready var timer: Timer = $Timer
+@onready var door_open: AudioStreamPlayer2D = $DoorOpen
 
 var exitInProgress = false
 
@@ -15,6 +16,7 @@ func _on_body_entered(body: Node2D) -> void:
 		exitInProgress = true		
 		%GameManager.save_mana()
 		door_sprite.play("default")
+		door_open.play()
 		timer.start()
 		
 
