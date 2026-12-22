@@ -94,14 +94,17 @@ position = Vector2(0, -15)
 shape = SubResource("RectangleShape2D_1gl40")
 
 [node name="KillZone" parent="." unique_id=973510532 instance=ExtResource("3_nvs4g")]
+metadata/sound = "AxeDamage"
 
 [node name="KZCollisiion2" type="CollisionShape2D" parent="KillZone" unique_id=1475222624]
 position = Vector2(-12, -14)
 shape = SubResource("RectangleShape2D_53ool")
+metadata/sound = "AxeDamage"
 
 [node name="KZCollisiion" type="CollisionShape2D" parent="KillZone" unique_id=1478324928]
 position = Vector2(11.75, -14)
 shape = SubResource("RectangleShape2D_53ool")
+metadata/sound = "AxeDamage"
 
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=187101780]
 target_position = Vector2(10, 0)

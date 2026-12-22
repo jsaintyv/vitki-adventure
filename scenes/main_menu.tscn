@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://btxrsjq5qe37r"]
 
 [ext_resource type="Script" uid="uid://bion22drs1tcq" path="res://scripts/main_menu.gd" id="1_menu"]
-[ext_resource type="AudioStream" uid="uid://dky02j2xf7q2p" path="res://music/No More Magic.mp3" id="2_music"]
 [ext_resource type="Texture2D" uid="uid://d1gtc4w2dpkio" path="res://assets/parallaxBackground/forest.jpeg" id="3_bqqt6"]
+[ext_resource type="AudioStream" uid="uid://jni5h3hkwhee" path="res://music/town/rest_assured.ogg" id="3_wu84c"]
 
 [node name="MainMenu" type="Control" unique_id=217502792]
 layout_mode = 3
@@ -55,7 +55,7 @@ theme_override_font_sizes/font_size = 24
 text = "Settings"
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=544883717]
-stream = ExtResource("2_music")
+stream = ExtResource("3_wu84c")
 autoplay = true
 bus = &"Music"
 parameters/looping = true

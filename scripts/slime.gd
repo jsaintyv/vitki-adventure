@@ -9,6 +9,7 @@ var killed = false
 @onready var sprite : AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var kill_zone_shape: CollisionShape2D = $KillZone/KZCollisiion
+@onready var axe_damage_sound: AudioStreamPlayer2D = $AxeDamageSound
 
 func _ready() -> void:
 	sprite.animation_finished.connect(_on_animation_finished)
@@ -35,7 +36,7 @@ func _physics_process(delta: float) -> void:
 
 	if killed:
 		velocity.x = 0
-		move_and_slide()
+		move_and_slide()		
 		return
 
 	if ray_cast_right.is_colliding():

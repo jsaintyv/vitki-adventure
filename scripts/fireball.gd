@@ -7,6 +7,8 @@ var direction := Vector2.RIGHT
 
 @onready var sprite: AnimatedSprite2D = $FireballSprite
 @onready var area: Area2D = $Area2D
+@onready var cast_fire: AudioStreamPlayer2D = $CastFire
+@onready var touch_fire: AudioStreamPlayer2D = $TouchFire
 
 
 func _ready() -> void:
@@ -18,6 +20,7 @@ func _ready() -> void:
 	lifetime.timeout.connect(queue_free)
 	add_child(lifetime)
 	lifetime.start()
+	cast_fire.play()
 
 func launch(dir: Vector2) -> void:
 	direction = dir.normalized()
@@ -31,11 +34,13 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		return
 	if body is CharacterBody2D:
+		touch_fire.play()
 		if body.has_method("setKilled"):
 			body.setKilled()
 		else:
 			body.queue_free()
 	elif body.get_node_or_null("CuteRopeDetection") != null:
+		touch_fire.play()
 		# Chapter 2 trap: hitting the rope releases the WeightBoulder
 		var boulder: RigidBody2D = body.get_node_or_null("../Hook/WeightBoulder")
 		if boulder != null:
@@ -43,4 +48,9 @@ func _on_body_entered(body: Node2D) -> void:
 			boulder.freeze = false
 			boulder.sleeping = false
 			body.queue_free()
+	elif body is RigidBody2D:
+		queue_free()
+
+
+func _on_touch_fire_finished() -> void:
 	queue_free()

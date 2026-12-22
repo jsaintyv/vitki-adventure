@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://61cblp5gf17j" path="res://assets/lands/forest.png" id="6_nc5vj"]
 [ext_resource type="PackedScene" uid="uid://crk2sdbp1mgmw" path="res://scenes/kill_zone.tscn" id="6_x5b35"]
 [ext_resource type="PackedScene" uid="uid://7t7aljdg2n61" path="res://scenes/game_ux.tscn" id="8_6tena"]
-[ext_resource type="AudioStream" uid="uid://dky02j2xf7q2p" path="res://music/No More Magic.mp3" id="10_iw5jy"]
+[ext_resource type="AudioStream" uid="uid://wk0urvpqqcj" path="res://music/town/a_tale_worth_telling.ogg" id="10_48stv"]
 [ext_resource type="PackedScene" uid="uid://coq16cpgjff2j" path="res://scenes/slime.tscn" id="11_48stv"]
 [ext_resource type="PackedScene" uid="uid://djo54m1cuvter" path="res://scenes/orc.tscn" id="11_l36sk"]
 [ext_resource type="Script" uid="uid://cu5dvppje7pof" path="res://scripts/exitChapter2.gd" id="13_7f4kk"]
@@ -3302,7 +3302,7 @@ This level is in progress,  there is no exit"
 resize_font_to_fit = true
 
 [node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=1786041116]
-stream = ExtResource("10_iw5jy")
+stream = ExtResource("10_48stv")
 autoplay = true
 bus = &"Music"
 parameters/looping = true

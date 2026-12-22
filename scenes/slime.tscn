@@ -94,6 +94,7 @@ position = Vector2(-1, -0.5)
 shape = SubResource("RectangleShape2D_hu8b3")
 
 [node name="KillZone" parent="." unique_id=973510532 instance=ExtResource("2_p2gj0")]
+metadata/sound = "SlimeDamage"
 
 [node name="KZCollisiion" type="CollisionShape2D" parent="KillZone" unique_id=1478324928]
 position = Vector2(-2, -1)

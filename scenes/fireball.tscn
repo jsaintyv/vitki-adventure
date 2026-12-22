@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bexaul2uf1ch1" path="res://scripts/fireball.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://bq0dvd4qo5b67" path="res://assets/magic/fireball.png" id="2_3s14c"]
+[ext_resource type="AudioStream" uid="uid://bt7rjbdgc7gf7" path="res://sound/sfx/abilities/fire_shot_2.ogg" id="3_cb14k"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1gl40"]
 atlas = ExtResource("2_3s14c")
@@ -50,3 +51,10 @@ position = Vector2(13, 0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=797048209]
 position = Vector2(-9, 0)
 shape = SubResource("CircleShape2D_vqoxj")
+
+[node name="CastFire" type="AudioStreamPlayer2D" parent="." unique_id=1516843946]
+stream = ExtResource("3_cb14k")
+
+[node name="TouchFire" type="AudioStreamPlayer2D" parent="." unique_id=1280087944]
+
+[connection signal="finished" from="TouchFire" to="." method="_on_touch_fire_finished"]

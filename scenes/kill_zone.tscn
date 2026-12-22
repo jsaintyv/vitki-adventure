@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://crk2sdbp1mgmw"]
 
 [ext_resource type="Script" uid="uid://d2daxw04pbbds" path="res://scripts/kill_zone.gd" id="1_kebdr"]
+[ext_resource type="AudioStream" uid="uid://c1n7m2bxy3kbm" path="res://sound/sfx/abilities/pickaxe_damage.ogg" id="2_l4ff3"]
+[ext_resource type="AudioStream" uid="uid://b0x0dwfqov6mc" path="res://sound/sfx/character/catch_air_4.ogg" id="3_koymq"]
+[ext_resource type="AudioStream" uid="uid://dg0yat7o6psue" path="res://sound/sfx/character/parry_2.ogg" id="4_a50cx"]
 
 [node name="KillZone" type="Area2D" unique_id=973510532]
 collision_mask = 2
@@ -9,6 +12,15 @@ script = ExtResource("1_kebdr")
 [node name="Timer" type="Timer" parent="." unique_id=1101437448]
 wait_time = 3.0
 one_shot = true
+
+[node name="AxeDamage" type="AudioStreamPlayer2D" parent="." unique_id=890112809]
+stream = ExtResource("2_l4ff3")
+
+[node name="SlimeDamage" type="AudioStreamPlayer2D" parent="." unique_id=1958152609]
+stream = ExtResource("3_koymq")
+
+[node name="DeathByFalling" type="AudioStreamPlayer2D" parent="." unique_id=1439972992]
+stream = ExtResource("4_a50cx")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
