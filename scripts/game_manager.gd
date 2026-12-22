@@ -3,10 +3,14 @@ extends Node
 var golds = 0
 var mana = 3
 
+var exitKey = false
+
 @onready var game_ux: CanvasLayer = %GameUX
 
 var goldScore: Label
 var manaSphere: AnimatedSprite2D
+
+var keyUx : Sprite2D
 
 func _ready() -> void:
 	mana = clampi(Settings.saved_mana, 0, 7)
@@ -53,3 +57,13 @@ func dec_mana():
 func save_mana() -> void:
 	Settings.saved_mana = clampi(mana, 0, 7)
 	print("Saved mana:" + str(mana))
+
+
+func take_key() -> void:
+	exitKey = true
+	if keyUx == null:
+		keyUx = game_ux.get_node_or_null("Key")
+		
+	if keyUx != null:	
+		keyUx.visible = true
+		

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://7t7aljdg2n61"]
 
 [ext_resource type="Texture2D" uid="uid://ck8xle4mesp8q" path="res://assets/uxComponents/mana_spheres_anim.png" id="1_53ool"]
+[ext_resource type="Texture2D" uid="uid://cprsuwj0l38h8" path="res://assets/items/key.png" id="2_2nnbt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2nnbt"]
 atlas = ExtResource("1_53ool")
@@ -120,3 +121,8 @@ sprite_frames = SubResource("SpriteFrames_2ptxn")
 animation = &"load5"
 autoplay = "load3"
 frame_progress = 0.67498034
+
+[node name="Key" type="Sprite2D" parent="." unique_id=979065923]
+visible = false
+position = Vector2(1085, 206)
+texture = ExtResource("2_2nnbt")

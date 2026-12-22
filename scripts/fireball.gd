@@ -8,6 +8,7 @@ var direction := Vector2.RIGHT
 @onready var sprite: AnimatedSprite2D = $FireballSprite
 @onready var area: Area2D = $Area2D
 
+
 func _ready() -> void:
 	sprite.play("default")
 	area.body_entered.connect(_on_body_entered)

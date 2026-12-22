@@ -1,39 +1,56 @@
 [gd_scene format=3 uid="uid://md8xo66rffj7"]
 
 [ext_resource type="Texture2D" uid="uid://cr2eva3ujyrqw" path="res://assets/lands/door.png" id="1_hpvv5"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_uvdjg"]
-atlas = ExtResource("1_hpvv5")
-region = Rect2(0, 110, 110, 110)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_83dcw"]
-atlas = ExtResource("1_hpvv5")
-region = Rect2(0, 220, 110, 110)
+[ext_resource type="Script" uid="uid://dckotm2w5abwo" path="res://scripts/closedDoor.gd" id="1_uvdjg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_la1wf"]
 atlas = ExtResource("1_hpvv5")
 region = Rect2(0, 330, 110, 110)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_83dcw"]
+atlas = ExtResource("1_hpvv5")
+region = Rect2(0, 220, 110, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvdjg"]
+atlas = ExtResource("1_hpvv5")
+region = Rect2(0, 110, 110, 110)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_18pbm"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_uvdjg")
+"texture": SubResource("AtlasTexture_la1wf")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_83dcw")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_la1wf")
+"texture": SubResource("AtlasTexture_uvdjg")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"default",
-"speed": 5.0
+"speed": 3.0
 }]
 
-[node name="Node2D" type="Node2D" unique_id=1539584227]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uvdjg"]
+size = Vector2(48, 70)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=135114601]
+[node name="Door" type="Node2D" unique_id=1539584227]
+script = ExtResource("1_uvdjg")
+
+[node name="DoorSprite" type="AnimatedSprite2D" parent="." unique_id=135114601]
 sprite_frames = SubResource("SpriteFrames_18pbm")
 frame = 2
-frame_progress = 0.26441252
+frame_progress = 0.09479704
+
+[node name="Area2D" type="Area2D" parent="." unique_id=60693325]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1672290835]
+position = Vector2(0, 18)
+shape = SubResource("RectangleShape2D_uvdjg")
+
+[node name="Timer" type="Timer" parent="." unique_id=1007000512]
+wait_time = 3.0
+
+[connection signal="animation_finished" from="DoorSprite" to="." method="_on_door_sprite_animation_finished"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
