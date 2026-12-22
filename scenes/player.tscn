@@ -200,4 +200,4 @@ shape = SubResource("CircleShape2D_gkh53")
 
 [node name="JumpSound" type="AudioStreamPlayer2D" parent="." unique_id=1268572144]
 stream = ExtResource("3_qhqgy")
-volume_db = -50.0
+volume_db = -30.0

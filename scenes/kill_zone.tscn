@@ -4,6 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://c1n7m2bxy3kbm" path="res://sound/sfx/abilities/pickaxe_damage.ogg" id="2_l4ff3"]
 [ext_resource type="AudioStream" uid="uid://b0x0dwfqov6mc" path="res://sound/sfx/character/catch_air_4.ogg" id="3_koymq"]
 [ext_resource type="AudioStream" uid="uid://dg0yat7o6psue" path="res://sound/sfx/character/parry_2.ogg" id="4_a50cx"]
+[ext_resource type="AudioStream" uid="uid://b0iqajvoleu8m" path="res://sound/sfx/footsteps/splash_medium.ogg" id="5_c8kom"]
 
 [node name="KillZone" type="Area2D" unique_id=973510532]
 collision_mask = 2
@@ -15,12 +16,23 @@ one_shot = true
 
 [node name="AxeDamage" type="AudioStreamPlayer2D" parent="." unique_id=890112809]
 stream = ExtResource("2_l4ff3")
+max_distance = 65535.0
+attenuation = 0.0
+bus = &"SFX"
 
 [node name="SlimeDamage" type="AudioStreamPlayer2D" parent="." unique_id=1958152609]
 stream = ExtResource("3_koymq")
+max_distance = 65535.0
+attenuation = 0.0
+bus = &"SFX"
 
-[node name="DeathByFalling" type="AudioStreamPlayer2D" parent="." unique_id=1439972992]
+[node name="DeathByFalling" type="AudioStreamPlayer" parent="." unique_id=1505427470]
 stream = ExtResource("4_a50cx")
+bus = &"SFX"
+
+[node name="Splash" type="AudioStreamPlayer" parent="." unique_id=91774099]
+stream = ExtResource("5_c8kom")
+bus = &"SFX"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
