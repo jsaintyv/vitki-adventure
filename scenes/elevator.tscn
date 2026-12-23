@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://m8a6ao2i42uy"]
+
+[ext_resource type="Texture2D" uid="uid://b1gndm3axo5oj" path="res://assets/items/small-plateform.png" id="1_8o2wm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5tfs1"]
+size = Vector2(80, 8)
+
+[node name="Elevator" type="AnimatableBody2D" unique_id=1107592650]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=896741452]
+texture = ExtResource("1_8o2wm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=979631368]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_5tfs1")
+one_way_collision = true

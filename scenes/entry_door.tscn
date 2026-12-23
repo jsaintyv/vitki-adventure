@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bjs2osi1ecqjn"]
+
+[ext_resource type="Texture2D" uid="uid://cr2eva3ujyrqw" path="res://assets/lands/door.png" id="1_v0rg2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c85br"]
+atlas = ExtResource("1_v0rg2")
+region = Rect2(0, 330, 110, 110)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8i47c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c85br")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="EntryDoor" type="Node2D" unique_id=1286752036]
+
+[node name="OpenDoorSprite" type="AnimatedSprite2D" parent="." unique_id=78717230]
+sprite_frames = SubResource("SpriteFrames_8i47c")

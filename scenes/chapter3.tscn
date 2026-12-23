@@ -3354,7 +3354,7 @@ position = Vector2(2072, -57)
 
 [node name="Door" parent="." unique_id=1539584227 instance=ExtResource("16_5i4hr")]
 position = Vector2(2674, -25)
-metadata/next_scene = "main_menu.tscn"
+metadata/next_scene = "chapter4.tscn"
 
 [node name="Label" type="Label" parent="Door" unique_id=365552525]
 offset_left = -280.0

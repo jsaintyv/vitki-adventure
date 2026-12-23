@@ -6,7 +6,7 @@ const MAX_LIFETIME = 3.0
 var direction := Vector2.RIGHT
 
 @onready var sprite: AnimatedSprite2D = $FireballSprite
-@onready var area: Area2D = $Area2D
+@onready var area: Area2D = $FireballArea
 @onready var cast_fire: AudioStreamPlayer2D = $CastFire
 @onready var touch_fire: AudioStreamPlayer2D = $TouchFire
 
@@ -42,11 +42,22 @@ func _on_body_entered(body: Node2D) -> void:
 	elif body.get_node_or_null("CuteRopeDetection") != null:
 		touch_fire.play()
 		# Chapter 2 trap: hitting the rope releases the WeightBoulder
-		var boulder: RigidBody2D = body.get_node_or_null("../Hook/WeightBoulder")
+		var target = body.get_meta("Target")
+		if target == null:
+			target = "../Hook/WeightBoulder"
+		else:
+			target = "../" + target
+				
+		print("Cuting rope")		
+		print(target)
+		
+		var boulder: CollisionObject2D = body.get_node_or_null(target)
+		print(boulder)
 		if boulder != null:
-			# Keep the PinJoint2D: once unfreezed, the boulder swings on it
-			boulder.freeze = false
+			print("freeing weight")
+			# Keep the PinJoint2D: once unfreezed, the boulder swings on it			
 			boulder.sleeping = false
+			boulder.apply_central_impulse(Vector2(1, 1))
 			body.queue_free()
 	elif body is RigidBody2D:
 		queue_free()
