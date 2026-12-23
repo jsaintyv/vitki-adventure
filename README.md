@@ -1,14 +1,5 @@
 # Vitki Adventure
-
-Simple 2D platform in Godot
-
-A lot of art comes from: https://opengameart.org/
-
-
-# Building
-
-## Godot headless, depuis la racine du projet
-godot --headless --export-release "Web" build/web/index.html
+Simple 2D platform game in Godot
 
 ## Goals
 
@@ -20,12 +11,21 @@ E - Cast a fireball
 
 Find key to unlock the next door
 
+## Tests it in online
+
+[Online](https://jsaintyv.github.io/vitki/vitki.html)
+
 ## Screenshots
 
 ![Capture 1](screenshots/capture1.png)
 
 
 ![Capture 2](screenshots/capture2.png)
+
+# Building
+
+## Godot headless, depuis la racine du projet
+godot --headless --export-release "Web" build/web/index.html
 
 ## License
 
