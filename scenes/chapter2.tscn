@@ -3297,9 +3297,8 @@ offset_left = -127.0
 offset_top = -76.0
 offset_right = 126.0
 offset_bottom = -5.0
-text = "Press E to cast a fireball
-and cut the rope
-This level is in progress,  there is no exit"
+text = "Use E to cast fireball on kill enemies 
+ and cute ropes"
 resize_font_to_fit = true
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=201672797]
