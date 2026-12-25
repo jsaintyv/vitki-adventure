@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://c3x1tch3scoa" path="res://scripts/exitChapter3.gd" id="11_uhj84"]
 [ext_resource type="PackedScene" uid="uid://md8xo66rffj7" path="res://scenes/door.tscn" id="13_j6oms"]
 [ext_resource type="PackedScene" uid="uid://bjs2osi1ecqjn" path="res://scenes/entry_door.tscn" id="14_7pkqb"]
+[ext_resource type="PackedScene" uid="uid://1o6o5ukhtm45" path="res://scenes/manaDropable.tscn" id="16_ub88t"]
 [ext_resource type="PackedScene" uid="uid://dfokwjgkgeigu" path="res://scenes/boss1.tscn" id="17_secce"]
 [ext_resource type="PackedScene" uid="uid://m8a6ao2i42uy" path="res://scenes/elevator.tscn" id="18_ve72d"]
 
@@ -3373,5 +3374,8 @@ metadata/next_scene = "main_menu.tscn"
 
 [node name="Boss1" parent="." unique_id=209617963 instance=ExtResource("17_secce")]
 position = Vector2(696, 46)
+
+[node name="Mana" parent="." unique_id=107925383 instance=ExtResource("16_ub88t")]
+position = Vector2(126, -90)
 
 [connection signal="body_entered" from="Exit" to="Exit" method="_on_body_entered"]

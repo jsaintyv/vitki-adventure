@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://1o6o5ukhtm45"]
+
+[ext_resource type="Script" uid="uid://b5s7adea12vjm" path="res://scripts/manaDropable.gd" id="1_40l65"]
+[ext_resource type="Texture2D" uid="uid://bg4ydqmpke4h6" path="res://assets/characters/orko-banana.png" id="2_f14jo"]
+[ext_resource type="AudioStream" uid="uid://3f05e5434o5a" path="res://sound/coin2.ogg" id="3_occ12"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_40l65"]
+size = Vector2(11, 4)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trt23"]
+atlas = ExtResource("2_f14jo")
+region = Rect2(128, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x74g8"]
+atlas = ExtResource("2_f14jo")
+region = Rect2(256, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xeaph"]
+atlas = ExtResource("2_f14jo")
+region = Rect2(384, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11bai"]
+atlas = ExtResource("2_f14jo")
+region = Rect2(512, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ao13q"]
+atlas = ExtResource("2_f14jo")
+region = Rect2(640, 768, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f2krx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_trt23")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x74g8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xeaph")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11bai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ao13q")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 9.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f14jo"]
+size = Vector2(15, 17)
+
+[node name="ManaDropable" type="RigidBody2D" unique_id=107925383]
+collision_mask = 3
+script = ExtResource("1_40l65")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=697514284]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_40l65")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1121213306]
+z_index = 2
+position = Vector2(2, -10)
+scale = Vector2(1.267578, 1.2363281)
+sprite_frames = SubResource("SpriteFrames_f2krx")
+autoplay = "default"
+frame_progress = 0.32366413
+
+[node name="PickupSound" type="AudioStreamPlayer2D" parent="." unique_id=1517748256]
+stream = ExtResource("3_occ12")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1032371619]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1554646586]
+position = Vector2(0.5, -8.5)
+shape = SubResource("RectangleShape2D_f14jo")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
