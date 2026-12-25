@@ -3313,7 +3313,7 @@ position = Vector2(-134, 68)
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=566927551]
 position = Vector2(-3, 2)
 zoom = Vector2(2, 2)
-limit_bottom = 162
+limit_bottom = 200
 
 [node name="TileMap" type="TileMap" parent="." unique_id=725790646]
 position = Vector2(0, -3)
