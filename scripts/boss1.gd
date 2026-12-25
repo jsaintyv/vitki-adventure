@@ -5,6 +5,9 @@ enum State { IDLE, WALK, ATTACK, DAMAGE, RAGE, DEAD }
 const SPEED = 60
 const MAX_LIFE = 9
 const KEY_SCENE = preload("res://scenes/key.tscn")
+const MANA_SCENE = preload("res://scenes/manaDropable.tscn")
+const MANA_DROP_HEIGHT = 150.0 # mana spawns above the boss and falls from the ceiling
+const CAMERA_SHAKE_STRENGTH = 8.0
 const ATTACK_RANGE = 100.0
 const STATE_TIME_MAX = 2.0 # state timer at full life
 const STATE_TIME_MIN = 0.4 # state timer at 1 life
@@ -174,11 +177,30 @@ func _on_boss_frame_changed() -> void:
 # Hit kill zones are only active on frames 5 and 6 of the attack animation
 func _update_hit_kill_zones() -> void:
 	var active = boss_animated.animation == "attack" and (boss_animated.frame == 5 or boss_animated.frame == 6)
+	if active:
+		_shake_player_camera()
 	if boss_animated.frame == 5:
 		attack_sound.play()
+		_drop_mana()
 
 	hit_kill_zone_left.disabled = not (active and direction < 0)
 	hit_kill_zone_right.disabled = not (active and direction > 0)
+
+func _shake_player_camera() -> void:
+	if player == null or not is_instance_valid(player):
+		return
+	var camera: Camera2D = player.get_node_or_null("Camera2D")
+	if camera == null:
+		return
+	var tween = create_tween()
+	for i in range(6):
+		tween.tween_property(camera, "offset", Vector2(randf_range(-CAMERA_SHAKE_STRENGTH, CAMERA_SHAKE_STRENGTH), randf_range(-CAMERA_SHAKE_STRENGTH, CAMERA_SHAKE_STRENGTH)), 0.05)
+	tween.tween_property(camera, "offset", Vector2.ZERO, 0.05)
+
+func _drop_mana() -> void:
+	var mana = MANA_SCENE.instantiate()
+	mana.global_position = global_position + Vector2(0, -MANA_DROP_HEIGHT)
+	get_parent().add_child(mana)
 
 func _find_player() -> Node2D:
 	var current_scene = get_tree().current_scene

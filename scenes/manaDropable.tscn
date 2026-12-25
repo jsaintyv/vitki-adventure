@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bg4ydqmpke4h6" path="res://assets/characters/orko-banana.png" id="2_f14jo"]
 [ext_resource type="AudioStream" uid="uid://3f05e5434o5a" path="res://sound/coin2.ogg" id="3_occ12"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_40l65"]
-size = Vector2(11, 4)
+[sub_resource type="CircleShape2D" id="CircleShape2D_40l65"]
+radius = 6.5
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_trt23"]
 atlas = ExtResource("2_f14jo")
@@ -50,16 +50,17 @@ animations = [{
 "speed": 9.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_f14jo"]
-size = Vector2(15, 17)
+[sub_resource type="CircleShape2D" id="CircleShape2D_h8e1f"]
+radius = 10.511898
 
 [node name="ManaDropable" type="RigidBody2D" unique_id=107925383]
+collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_40l65")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=697514284]
-position = Vector2(0.5, 0)
-shape = SubResource("RectangleShape2D_40l65")
+position = Vector2(0.5, -7)
+shape = SubResource("CircleShape2D_40l65")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1121213306]
 z_index = 2
@@ -73,10 +74,11 @@ frame_progress = 0.32366413
 stream = ExtResource("3_occ12")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1032371619]
+collision_layer = 2
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1554646586]
 position = Vector2(0.5, -8.5)
-shape = SubResource("RectangleShape2D_f14jo")
+shape = SubResource("CircleShape2D_h8e1f")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -3436,7 +3436,7 @@ position = Vector2(115, -520)
 
 [node name="Door2" parent="." unique_id=1142970944 instance=ExtResource("16_d4foa")]
 position = Vector2(-403, -666)
-metadata/next_scene = "main_menu.tscn"
+metadata/next_scene = "chapter5.tscn"
 
 [node name="Slime" parent="." unique_id=957897657 instance=ExtResource("21_5tfs1")]
 position = Vector2(-162, -628)

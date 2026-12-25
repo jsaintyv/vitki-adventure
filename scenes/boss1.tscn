@@ -206,8 +206,11 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1gl40"]
-size = Vector2(15, 81)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h8e1f"]
+radius = 13.0
+height = 80.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f14jo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_53ool"]
 size = Vector2(9, 57.75)
@@ -240,7 +243,6 @@ tags = {
 }
 
 [node name="Boss1" type="CharacterBody2D" unique_id=209617963]
-collision_mask = 3
 script = ExtResource("1_3j1st")
 
 [node name="RageAnimated" type="AnimatedSprite2D" parent="." unique_id=2013077809]
@@ -248,18 +250,22 @@ visible = false
 position = Vector2(3, -31.999994)
 scale = Vector2(0.42968753, 0.65625006)
 sprite_frames = SubResource("SpriteFrames_s22i2")
-frame_progress = 0.5450058
+frame_progress = 0.804413
 
 [node name="BossAnimated" type="AnimatedSprite2D" parent="." unique_id=461000804]
 position = Vector2(3.0000005, -18)
 scale = Vector2(0.4472656, 0.5449219)
 sprite_frames = SubResource("SpriteFrames_fd6lc")
-animation = &"attack"
+animation = &"walk"
 autoplay = "default"
 
+[node name="HeadCollision" type="CollisionShape2D" parent="." unique_id=992144606]
+position = Vector2(2, -15)
+shape = SubResource("CapsuleShape2D_h8e1f")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1478324930]
-position = Vector2(0, 3.5)
-shape = SubResource("RectangleShape2D_1gl40")
+position = Vector2(0, 35.5)
+shape = SubResource("RectangleShape2D_f14jo")
 
 [node name="KillZone" parent="." unique_id=973510532 instance=ExtResource("3_3j1st")]
 metadata/sound = "AxeDamage"

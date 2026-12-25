@@ -38,7 +38,7 @@ The boss is driven by a **state machine**. The state changes every time `state_t
 | Boss moves right | `kz_collisiion_right` |
 | Boss moves right and attacks | `kz_collisiion_right` (whole animation) + `hit_kill_zone_right` (frames 5 and 6 only) |
 
-The `hit_kill_zone_*` shapes are toggled on `BossAnimated.frame_changed` and are only enabled while the `attack` animation is on frame 5 or 6. `AttackSound` plays when frame 5 is reached.
+The `hit_kill_zone_*` shapes are toggled on `BossAnimated.frame_changed` and are only enabled while the `attack` animation is on frame 5 or 6. `AttackSound` plays when frame 5 is reached. On frames 5-6 the player's camera shakes, and on frame 5 a `manaDropable.tscn` is dropped from above the boss (`MANA_DROP_HEIGHT`).
 
 ## Death
 
@@ -56,6 +56,9 @@ At 0 HP the boss plays `boss_animated.dead`, disables its own collision and all 
 | `STATE_TIME_MAX` | 2.0 | `state_timer` duration at full life |
 | `STATE_TIME_MIN` | 0.4 | `state_timer` duration at 1 HP |
 | `KEY_SCENE` | `preload("res://scenes/key.tscn")` | Item dropped on death |
+| `MANA_SCENE` | `preload("res://scenes/manaDropable.tscn")` | Mana dropped from the ceiling on attack frame 5 |
+| `MANA_DROP_HEIGHT` | 150.0 | Height above the boss where the mana spawns |
+| `CAMERA_SHAKE_STRENGTH` | 8.0 | Max camera offset during the shake |
 
 ### Variables
 

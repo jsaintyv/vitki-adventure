@@ -1,11 +1,16 @@
 extends RigidBody2D
 
-@onready var game_manager: Node = %GameManager
+var game_manager: Node
 @onready var pickup_sound: AudioStreamPlayer2D = $"PickupSound"
 @onready var sprite: AnimatedSprite2D = $"AnimatedSprite2D"
 @onready var area: Area2D = $Area2D
 
 func _ready() -> void:
+	# %GameManager does not resolve on scenes instantiated at runtime (e.g. dropped by the boss)
+	var scene = get_tree().current_scene
+	if scene == null:
+		scene = get_tree().root
+	game_manager = scene.find_child("GameManager", true, false)
 	area.body_entered.connect(_on_body_entered)
 
 func _on_body_entered(body: Node2D) -> void:
