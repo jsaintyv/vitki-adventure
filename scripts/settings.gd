@@ -3,7 +3,16 @@ extends Node
 const SETTINGS_PATH := "user://settings.cfg"
 const MUSIC_BUS_NAME := "Music"
 
+# Available spells; the selected one is stored in GameManager.current_spell
+enum Spell { CRATE, FIREBALL }
+
 var music_volume: float = 1.0
+
+# Touch controls display: 0 = auto (mobile/touchscreen only), 1 = always, 2 = never
+const CONTROLS_AUTO := 0
+const CONTROLS_ALWAYS := 1
+const CONTROLS_NEVER := 2
+var controls_display: int = CONTROLS_AUTO
 
 # Mana persistant entre les chapitres (autoload = jamais libéré par change_scene_to_file)
 var saved_mana: int = 3
@@ -11,23 +20,57 @@ var saved_mana: int = 3
 func _ready() -> void:
 	load_settings()
 	apply_music_volume()
+	setup_input_actions()
+
+# Custom gameplay actions, registered at runtime so touch buttons can feed
+# the same actions as the keyboard (see DOCS/inputs.md).
+func setup_input_actions() -> void:
+	_add_key_action(&"move_left", [KEY_A, KEY_LEFT])
+	_add_key_action(&"move_right", [KEY_D, KEY_RIGHT])
+	_add_key_action(&"jump", [KEY_SPACE, KEY_W, KEY_UP])
+	_add_key_action(&"cast_spell", [KEY_E])
+	_add_key_action(&"switch_spell", [KEY_T])
+
+func _add_key_action(action: StringName, keys: Array) -> void:
+	if not InputMap.has_action(action):
+		InputMap.add_action(action)
+	for key in keys:
+		var event := InputEventKey.new()
+		event.physical_keycode = key
+		InputMap.action_add_event(action, event)
 
 func load_settings() -> void:
 	var config := ConfigFile.new()
 	if config.load(SETTINGS_PATH) == OK:
 		music_volume = clampf(float(config.get_value("audio", "music_volume", 1.0)), 0.0, 1.0)
+		controls_display = clampi(int(config.get_value("controls", "display", CONTROLS_AUTO)), CONTROLS_AUTO, CONTROLS_NEVER)
 	else:
 		music_volume = 1.0
+		controls_display = CONTROLS_AUTO
 
 func save_settings() -> void:
 	var config := ConfigFile.new()
 	config.set_value("audio", "music_volume", music_volume)
+	config.set_value("controls", "display", controls_display)
 	config.save(SETTINGS_PATH)
 
 func set_music_volume(value: float) -> void:
 	music_volume = clampf(value, 0.0, 1.0)
 	apply_music_volume()
 	save_settings()
+
+func set_controls_display(value: int) -> void:
+	controls_display = clampi(value, CONTROLS_AUTO, CONTROLS_NEVER)
+	save_settings()
+
+# Whether the on-screen touch controls should be visible in game.
+func is_touch_controls_visible() -> bool:
+	match controls_display:
+		CONTROLS_ALWAYS:
+			return true
+		CONTROLS_NEVER:
+			return false
+	return OS.has_feature("mobile") or DisplayServer.has_feature(DisplayServer.FEATURE_TOUCHSCREEN)
 
 func apply_music_volume() -> void:
 	var bus_index := AudioServer.get_bus_index(MUSIC_BUS_NAME)

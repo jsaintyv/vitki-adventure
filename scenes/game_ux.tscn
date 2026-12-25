@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ck8xle4mesp8q" path="res://assets/uxComponents/mana_spheres_anim.png" id="1_53ool"]
 [ext_resource type="Texture2D" uid="uid://cprsuwj0l38h8" path="res://assets/items/key.png" id="2_2nnbt"]
+[ext_resource type="Script" uid="uid://c8gameux0001" path="res://scripts/game_ux.gd" id="3_gameux"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2nnbt"]
 atlas = ExtResource("1_53ool")
@@ -103,6 +104,7 @@ animations = [{
 }]
 
 [node name="GameUX" type="CanvasLayer" unique_id=2056034661]
+script = ExtResource("3_gameux")
 
 [node name="GoldScore" type="Label" parent="." unique_id=610142953]
 anchors_preset = 1
@@ -126,3 +128,88 @@ frame_progress = 0.67498034
 visible = false
 position = Vector2(1085, 206)
 texture = ExtResource("2_2nnbt")
+
+[node name="TouchControls" type="Control" parent="." unique_id=3100000001]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftButton" type="Button" parent="TouchControls" unique_id=3100000002]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -148.0
+offset_right = 144.0
+offset_bottom = -28.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Left"
+
+[node name="RightButton" type="Button" parent="TouchControls" unique_id=3100000003]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 164.0
+offset_top = -148.0
+offset_right = 284.0
+offset_bottom = -28.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Right"
+
+[node name="SpellButton" type="Button" parent="TouchControls" unique_id=3100000004]
+custom_minimum_size = Vector2(140, 120)
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -328.0
+offset_top = -148.0
+offset_right = -188.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Spell"
+
+[node name="JumpButton" type="Button" parent="TouchControls" unique_id=3100000005]
+custom_minimum_size = Vector2(140, 120)
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -168.0
+offset_top = -148.0
+offset_right = -28.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Jump"
+
+[node name="SpellLabel" type="Label" parent="TouchControls" unique_id=3100000006]
+mouse_filter = 2
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -328.0
+offset_top = -192.0
+offset_right = -188.0
+offset_bottom = -152.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 20
+text = "Spell: Crate"
+horizontal_alignment = 1

@@ -22,7 +22,16 @@ Vitki Adventure is a simple 2D platformer built with **Godot 4.8** (GL Compatibi
 - Never run `git commit` autonomously — only commit when the user explicitly asks.
 - Spell rules (one casted artifact at a time, `casted` node, despawn animation) are documented in `DOCS/spells.md` — keep it in sync with `scripts/player.gd`.
 
+## DOCS
+
+- `DOCS/inputs.md` describe how inputs are handled
+- `DOCS/spells.md` describe how spells are handled
+- `DOCS/bosss1.md` describe how boss1 is scripted
+
 ## Running
 
 Open the project folder in the Godot 4.8 editor and press Run (main scene is the home screen). No build step is required for development.
 
+## Godot binary
+
+Godot is available as alias or with GODOT_HOME environment variable.

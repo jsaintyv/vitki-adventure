@@ -2,7 +2,8 @@
 
 ## Mana: every spell costs 1 mana point
 
-Casting a spell (crate **T** or fireball **E**) consumes **1 mana point**. The
+Casting a spell (the selected spell, cast with **E** or a screen tap — see
+`DOCS/inputs.md`) consumes **1 mana point**. The
 player can hold at most **7 mana** (starts with **3**) and must collect mana
 pickups to cast spells. When mana reaches **0**, spells can no longer be cast
 until the player picks up more mana.
@@ -13,8 +14,9 @@ until the player picks up more mana.
 - `dec_mana()` decrements mana (floored at 0) and refreshes the HUD; it is
   called once per cast — in `spawn_crate()` and at the top of
   `spawn_fireball()`.
-- Both cast inputs in `player.gd` are guarded by `game_manager.mana > 0`, so
-  with 0 mana the key press does nothing (no crate, no fireball).
+- Both cast paths in `player.gd` (`cast_selected_spell`) are guarded by
+  `game_manager.mana > 0`, so with 0 mana the cast does nothing (no crate, no
+  fireball).
 - `add_mana()` increments mana (capped at **7**) and refreshes the HUD.
 - Mana pickups are `Area2D` nodes (`scenes/mana.tscn`): on `body_entered`, if
   the sprite is still visible, they call `add_mana()`, play a pickup sound,
@@ -45,7 +47,7 @@ until the player picks up more mana.
 - `scripts/exitChapter1/2/3.gd` — `save_mana()` before each `change_scene_to_file`.
 - `scripts/main_menu.gd` — resets `saved_mana = 3` when starting chapter 1.
 - `scripts/kill_zone.gd` — reloads the scene on death, which restores the entry mana.
-- `scripts/player.gd` — `mana > 0` guards on KEY_T / KEY_E, `dec_mana()` calls.
+- `scripts/player.gd` — `cast_selected_spell()` guards on `mana > 0`, `dec_mana()` calls.
 - `scripts/mana.gd` — pickup on `body_entered`, sound, `queue_free()`.
 - `scenes/mana.tscn` — Mana Area2D (circle shape, animated sprite, pickup sound).
 - `scenes/game_ux.tscn` — `ManaSphere` AnimatedSprite2D with `load0`–`load7`.
@@ -53,14 +55,16 @@ until the player picks up more mana.
 ## Rule: one casted artifact at a time
 
 The player can only have **one casted crate** active at any moment. When the
-player casts a new crate (key **T**), any previously casted crate is despawned.
+player casts a new crate (selected spell = crate, cast with **E** or a screen
+tap), any previously casted crate is despawned.
 
 ### How it works
 
 - All casted crates (and future magic artifacts) are stored as children of a
   dedicated node named **`casted`** in the current level.
-- Before spawning a new crate, the game counts the instances under `casted`.
-  If any exist, each one is despawned.
+- Before spawning a new crate, the game despawns every instance under `casted`.
+- The crate spawns 40 px from the player in the cast direction (toward the
+  mouse cursor for key **E**, toward the tap/click position on touch).
 - Despawning plays the crate's **`casting`** animation (once, no loop) and
   frees the crate when the animation finishes — while the new crate appears
   at the same time.
@@ -69,18 +73,19 @@ player casts a new crate (key **T**), any previously casted crate is despawned.
 
 ### Implementation notes
 
-- `scripts/player.gd` — `spawn_crate()`, `despawn_crate()`, `get_casted_node()`.
+- `scripts/player.gd` — `spawn_crate(dir)`, `despawn_crate()`, `get_casted_node()`.
 - `scenes/crate.tscn` — contains the `Casting` AnimatedSprite2D (hidden by
   default) with the `casting` animation.
 
-## Fireball (key E)
+## Fireball
 
-Pressing **E** launches a fireball from the player toward the mouse cursor.
+Casting with the fireball selected (key **E** or a screen tap) launches a
+fireball from the player toward the cast target (mouse cursor or tap position).
 
 ### How it works
 
-- The fireball travels in a straight line at `SPEED` in the direction of
-  `get_global_mouse_position()` and is rotated to face that direction.
+- The fireball travels in a straight line at `SPEED` in the cast direction
+  (toward the mouse cursor or tap position) and is rotated to face that direction.
 - It is spawned 40 px away from the player and added directly to the current
   level (not under `casted`, so casting a crate does not despawn fireballs,
   and multiple fireballs can be active at once).
@@ -95,6 +100,6 @@ Pressing **E** launches a fireball from the player toward the mouse cursor.
 
 ### Implementation notes
 
-- `scripts/player.gd` — `spawn_fireball()`, edge-detected on `KEY_E`.
+- `scripts/player.gd` — `spawn_fireball(dir)`, cast via `cast_selected_spell()` (edge-detected `cast_spell` action / screen tap).
 - `scripts/fireball.gd` — movement, rotation, lifetime timer, hit handling.
 - `scenes/fireball.tscn` — Node2D root with `FireballSprite` and `Area2D`.

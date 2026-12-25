@@ -3,6 +3,9 @@ extends Node
 var golds = 0
 var mana = 3
 
+# Currently selected spell (Settings.Spell)
+var current_spell := Settings.Spell.CRATE
+
 var exitKey = false
 
 @onready var game_ux: CanvasLayer = %GameUX
