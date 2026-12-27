@@ -21,7 +21,5 @@ func _on_body_entered(body: Node2D) -> void:
 		
 
 func _on_timer_timeout() -> void:
-	var scene = get_meta("next_scene")
-	print("Next scene:")
-	print(scene)
-	get_tree().change_scene_to_file("res://scenes/" + scene)	
+	Settings.set_completed(get_meta("scene", get_tree().current_scene.name))
+	get_tree().change_scene_to_file("res://scenes/map.tscn")	

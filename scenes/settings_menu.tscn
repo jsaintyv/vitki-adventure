@@ -79,6 +79,10 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 
+[node name="ResetCompletedLevel" type="Button" parent="CenterContainer/VBox" unique_id=647457579]
+layout_mode = 2
+text = "Reset completed level"
+
 [node name="BackButton" type="Button" parent="CenterContainer/VBox" unique_id=128780019]
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
@@ -90,3 +94,5 @@ stream = ExtResource("2_music")
 autoplay = true
 bus = &"Music"
 parameters/looping = true
+
+[connection signal="pressed" from="CenterContainer/VBox/ResetCompletedLevel" to="." method="_on_reset_completed_level_pressed"]

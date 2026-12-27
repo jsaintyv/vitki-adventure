@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://swj17xcn2p68"]
+
+[ext_resource type="Script" uid="uid://c0dwfxlvenddv" path="res://scripts/level_enter.gd" id="1_l1d3j"]
+[ext_resource type="Texture2D" uid="uid://c422fdr8vth50" path="res://assets/map/tiles-sheet32x32.png" id="2_femdo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sb5wu"]
+atlas = ExtResource("2_femdo")
+region = Rect2(0, 288, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtjy0"]
+atlas = ExtResource("2_femdo")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0jas1"]
+atlas = ExtResource("2_femdo")
+region = Rect2(0, 256, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r5s1b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sb5wu")
+}],
+"loop": 1,
+"name": &"Completed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gtjy0")
+}],
+"loop": 1,
+"name": &"NotAvailable",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0jas1")
+}],
+"loop": 1,
+"name": &"Open",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_paxxb"]
+radius = 15.132746
+
+[node name="LevelEnter" type="Area2D" unique_id=1666605869 node_paths=PackedStringArray("button")]
+script = ExtResource("1_l1d3j")
+button = NodePath("Button")
+
+[node name="Icon" type="AnimatedSprite2D" parent="." unique_id=1929575285]
+sprite_frames = SubResource("SpriteFrames_r5s1b")
+animation = &"Completed"
+autoplay = "NotAvailable"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=933370998]
+shape = SubResource("CircleShape2D_paxxb")
+
+[node name="Button" type="Button" parent="." unique_id=861741606]
+visible = false
+offset_left = 14.0
+offset_top = -30.000004
+offset_right = 55.0
+offset_bottom = 0.9999962
+scale = Vector2(1.0845832, 0.49917123)
+text = "Play"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

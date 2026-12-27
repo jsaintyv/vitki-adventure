@@ -17,6 +17,8 @@ var controls_display: int = CONTROLS_AUTO
 # Mana persistant entre les chapitres (autoload = jamais libéré par change_scene_to_file)
 var saved_mana: int = 3
 
+var completed_level: Dictionary[String, bool] ={}
+
 func _ready() -> void:
 	load_settings()
 	apply_music_volume()
@@ -28,6 +30,7 @@ func setup_input_actions() -> void:
 	_add_key_action(&"move_left", [KEY_A, KEY_LEFT])
 	_add_key_action(&"move_right", [KEY_D, KEY_RIGHT])
 	_add_key_action(&"jump", [KEY_SPACE, KEY_W, KEY_UP])
+	_add_key_action(&"move_down", [KEY_S, KEY_DOWN])
 	_add_key_action(&"cast_spell", [KEY_E])
 	_add_key_action(&"switch_spell", [KEY_T])
 
@@ -47,11 +50,17 @@ func load_settings() -> void:
 	else:
 		music_volume = 1.0
 		controls_display = CONTROLS_AUTO
+	
+	for scene in ["chapter1.tscn", "chapter2.tscn", "chapter3.tscn", "chapter4.tscn", "chapter5.tscn"]:
+		completed_level.set(scene, bool(config.get_value("game", scene, false)))
+	
 
 func save_settings() -> void:
 	var config := ConfigFile.new()
 	config.set_value("audio", "music_volume", music_volume)
 	config.set_value("controls", "display", controls_display)
+	for key in completed_level.keys():
+		config.set_value("game", key, completed_level.get(key))
 	config.save(SETTINGS_PATH)
 
 func set_music_volume(value: float) -> void:
@@ -81,3 +90,14 @@ func apply_music_volume() -> void:
 	else:
 		AudioServer.set_bus_mute(bus_index, false)
 		AudioServer.set_bus_volume_db(bus_index, linear_to_db(music_volume))
+
+func is_completed(name: String) -> bool:
+	return completed_level.get(name, false)
+
+func set_completed(name: String) -> void:
+	completed_level.set(name, true)
+	save_settings()
+
+func reset_completed() -> void:
+	completed_level.clear()
+	save_settings()

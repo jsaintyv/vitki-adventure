@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b5j0w8xbk6hej"]
+
+[ext_resource type="Texture2D" uid="uid://be30d1kkmm6oo" path="res://assets/map/hill.png" id="1_jylow"]
+
+[node name="Hills" type="Node2D" unique_id=1898788419]
+
+[node name="Hill" type="Sprite2D" parent="." unique_id=232774061]
+position = Vector2(-1, -4)
+scale = Vector2(0.5625, 0.625)
+texture = ExtResource("1_jylow")
+
+[node name="Hill2" type="Sprite2D" parent="." unique_id=278740483]
+position = Vector2(-5, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_jylow")
+
+[node name="Hill3" type="Sprite2D" parent="." unique_id=1100682896]
+position = Vector2(4, 3)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_jylow")
+
+[node name="Hill4" type="Sprite2D" parent="." unique_id=361963748]
+position = Vector2(-1, 5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_jylow")

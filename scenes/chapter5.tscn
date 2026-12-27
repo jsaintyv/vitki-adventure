@@ -4177,7 +4177,7 @@ autoplay = &"move"
 
 [node name="Door2" parent="." unique_id=1142970944 instance=ExtResource("13_j6oms")]
 position = Vector2(925, 38)
-metadata/next_scene = "main_menu.tscn"
+metadata/scene = "chapter5.tscn"
 
 [node name="Boss1" parent="." unique_id=209617963 instance=ExtResource("17_secce")]
 position = Vector2(696, 46)

@@ -40,7 +40,7 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(260, 50)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Chapter 1"
+text = "Start or Continue"
 
 [node name="ChapterTest" type="Button" parent="CenterContainer/VBox" unique_id=796549319]
 custom_minimum_size = Vector2(260, 50)

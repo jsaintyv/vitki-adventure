@@ -28,3 +28,26 @@ func _on_controls_display_changed(index: int) -> void:
 
 func _on_back_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+
+
+func _on_reset_completed_level_pressed() -> void:
+	reset_confirmation()
+
+func reset_confirmation() -> void:
+	var dialog := ConfirmationDialog.new()
+	dialog.title = "Confirmation"
+	dialog.dialog_text = "Do you really want to reset your progressing ?"
+	dialog.ok_button_text = "Yes"
+	dialog.cancel_button_text = "No"
+	
+	# Connecter la validation
+	dialog.confirmed.connect(_on_reset_confirmed)
+	# Nettoyer le nœud de la mémoire une fois fermé
+	dialog.confirmed.connect(dialog.queue_free)
+	dialog.canceled.connect(dialog.queue_free)
+	
+	add_child(dialog)
+	dialog.popup_centered()
+
+func _on_reset_confirmed() -> void:
+	Settings.reset_completed()
