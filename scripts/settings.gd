@@ -19,6 +19,9 @@ var saved_mana: int = 3
 
 var completed_level: Dictionary[String, bool] ={}
 
+var mapPos : Vector2i
+
+
 func _ready() -> void:
 	load_settings()
 	apply_music_volume()
@@ -101,3 +104,14 @@ func set_completed(name: String) -> void:
 func reset_completed() -> void:
 	completed_level.clear()
 	save_settings()
+
+func saveMapPosition(pos: Vector2i) -> void:
+	mapPos = pos
+	print("Save position")
+	print(pos)
+	
+func getMapPosition() -> Vector2i:
+	return mapPos
+	
+	
+	

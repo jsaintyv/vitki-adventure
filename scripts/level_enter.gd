@@ -32,4 +32,7 @@ func _on_body_exited(body: Node2D) -> void:
 
 func _on_button_pressed() -> void:
 	var level = get_meta("level")
+	var player : Node2D = get_tree().root.get_node_or_null("/root/Map/PlayerOnMap")
+	if player != null:
+		Settings.saveMapPosition(player.position)	
 	get_tree().change_scene_to_file("res://scenes/" + level )
