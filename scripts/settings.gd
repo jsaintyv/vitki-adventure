@@ -36,6 +36,7 @@ func setup_input_actions() -> void:
 	_add_key_action(&"move_down", [KEY_S, KEY_DOWN])
 	_add_key_action(&"cast_spell", [KEY_E])
 	_add_key_action(&"switch_spell", [KEY_T])
+	_add_key_action(&"ui_cancel", [KEY_ESCAPE, KEY_M])
 
 func _add_key_action(action: StringName, keys: Array) -> void:
 	if not InputMap.has_action(action):

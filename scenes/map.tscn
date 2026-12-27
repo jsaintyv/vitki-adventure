@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bbi071mmer7h7" path="res://scenes/trees.tscn" id="4_0cso3"]
 [ext_resource type="PackedScene" uid="uid://b5j0w8xbk6hej" path="res://scenes/hills.tscn" id="5_2klcf"]
 [ext_resource type="Texture2D" uid="uid://dkye5uwjyuvm7" path="res://assets/map/tower.png" id="6_2lpho"]
+[ext_resource type="PackedScene" uid="uid://d0levelmenu1" path="res://scenes/level_menu.tscn" id="8_jh32y"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nakos"]
 texture = ExtResource("1_4xfga")
@@ -430,3 +431,5 @@ texture = ExtResource("6_2lpho")
 
 [node name="Trees5" parent="." unique_id=1682462537 instance=ExtResource("4_0cso3")]
 position = Vector2(43, 94)
+
+[node name="LevelMenu" parent="." unique_id=1469871031 instance=ExtResource("8_jh32y")]
