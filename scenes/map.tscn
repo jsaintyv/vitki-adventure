@@ -425,7 +425,7 @@ position = Vector2(35, 143)
 position = Vector2(53, 147)
 
 [node name="Tower" type="Sprite2D" parent="." unique_id=1726601138]
-position = Vector2(138, 37)
+position = Vector2(-36, 203)
 scale = Vector2(0.48846132, 0.44210526)
 texture = ExtResource("6_2lpho")
 
@@ -433,3 +433,7 @@ texture = ExtResource("6_2lpho")
 position = Vector2(43, 94)
 
 [node name="LevelMenu" parent="." unique_id=1469871031 instance=ExtResource("8_jh32y")]
+
+[node name="LevelEnter6" parent="." unique_id=284661113 instance=ExtResource("3_gldc4")]
+position = Vector2(-10, 215)
+metadata/level = "introduction.tscn"

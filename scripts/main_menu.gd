@@ -9,7 +9,10 @@ func _ready() -> void:
 
 func _on_chapter_1_pressed() -> void:
 	Settings.saved_mana = 3
-	get_tree().change_scene_to_file("res://scenes/map.tscn")
+	if not Settings.is_completed("introduction.tscn"):
+		get_tree().change_scene_to_file("res://scenes/introduction.tscn")
+	else:	 
+		get_tree().change_scene_to_file("res://scenes/map.tscn")
 
 func _on_chapter_test_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/level_1.tscn")

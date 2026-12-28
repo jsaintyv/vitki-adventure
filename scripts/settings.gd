@@ -55,7 +55,7 @@ func load_settings() -> void:
 		music_volume = 1.0
 		controls_display = CONTROLS_AUTO
 	
-	for scene in ["chapter1.tscn", "chapter2.tscn", "chapter3.tscn", "chapter4.tscn", "chapter5.tscn"]:
+	for scene in ["introduction.tscn", "chapter1.tscn", "chapter2.tscn", "chapter3.tscn", "chapter4.tscn", "chapter5.tscn"]:
 		completed_level.set(scene, bool(config.get_value("game", scene, false)))
 	
 

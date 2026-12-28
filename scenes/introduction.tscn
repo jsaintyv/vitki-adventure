@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bfoyvten2v07t"]
+
+[ext_resource type="Texture2D" uid="uid://0ho0yd64d0i1" path="res://assets/stories/introduction.jpeg" id="1_fiwxd"]
+[ext_resource type="Script" uid="uid://kemqwkq6547i" path="res://scripts/introduction.gd" id="1_tgans"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tgans"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.11764706, 0.22745098, 0.5411765, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="Theme" id="Theme_fiwxd"]
+
+[node name="PanelContainer" type="CanvasLayer" unique_id=334972140]
+script = ExtResource("1_tgans")
+
+[node name="Image" type="Sprite2D" parent="." unique_id=649233100]
+position = Vector2(574.5, 327.49997)
+scale = Vector2(0.8444941, 0.85317457)
+texture = ExtResource("1_fiwxd")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=390549477]
+anchor_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=556157178]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -110.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=1816504507]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tgans")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/PanelContainer" unique_id=638024719]
+layout_mode = 2
+
+[node name="DialogLabel" type="RichTextLabel" parent="MarginContainer/PanelContainer/MarginContainer" unique_id=1739227390]
+layout_mode = 2
+theme = SubResource("Theme_fiwxd")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "Elderan: My young apprentice, the time has come for you to prove yourself. 
+The orcs have gotten their hands on a powerful runic scroll. 
+Bring it back to me. 
+If you complete this task, we can consider your training complete.
+
+Vitki: I understand, master. I will retrieve the scroll."
+scroll_following_visible_characters = true
+justification_flags = 160
+
+[node name="Button" type="Button" parent="." unique_id=569272055]
+offset_left = 1000.0
+offset_top = 580.0
+offset_right = 1079.0
+offset_bottom = 611.0
+text = "Continue"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
