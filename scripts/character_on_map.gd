@@ -20,6 +20,8 @@ func _physics_process(_delta: float) -> void:
 		animated_sprite_2d.play("move_right")
 	elif Input.is_action_pressed("move_down"):
 		animated_sprite_2d.play("move_down")
+	else: 
+		animated_sprite_2d.stop()
 	
 	# Déplace le personnage et gère les collisions avec les murs
 	move_and_slide()

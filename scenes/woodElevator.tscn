@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://l004lry1wi0x"]
+
+[ext_resource type="Texture2D" uid="uid://dhot1xjv5jxdy" path="res://assets/lands/wood-plateform.png" id="1_a4glp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5tfs1"]
+size = Vector2(111, 8)
+
+[node name="Elevator" type="AnimatableBody2D" unique_id=1107592650]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=896741452]
+position = Vector2(0.5000019, 0)
+scale = Vector2(1.8906249, 1)
+texture = ExtResource("1_a4glp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=979631368]
+position = Vector2(-0.5, 1)
+shape = SubResource("RectangleShape2D_5tfs1")
+one_way_collision = true

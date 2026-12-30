@@ -7,8 +7,8 @@ var enabled = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var level = get_meta("level")
-	var previous_level = get_meta("previous_level")
+	var level = get_meta("level", null)
+	var previous_level = get_meta("previous_level", null)
 	if Settings.is_completed(level):
 		icon.play("Completed")
 	elif previous_level == null or Settings.is_completed(previous_level):

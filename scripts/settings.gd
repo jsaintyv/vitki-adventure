@@ -95,11 +95,12 @@ func apply_music_volume() -> void:
 		AudioServer.set_bus_mute(bus_index, false)
 		AudioServer.set_bus_volume_db(bus_index, linear_to_db(music_volume))
 
-func is_completed(name: String) -> bool:
-	return completed_level.get(name, false)
+func is_completed(_name: String) -> bool:
+	return completed_level.get(_name, false)
+	
 
-func set_completed(name: String) -> void:
-	completed_level.set(name, true)
+func set_completed(_name: String) -> void:
+	completed_level.set(_name, true)
 	save_settings()
 
 func reset_completed() -> void:
