@@ -5,7 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://3f05e5434o5a" path="res://sound/coin2.ogg" id="3_jcln5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b4qnb"]
-size = Vector2(11, 24)
+size = Vector2(7, 9)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_brs3p"]
 atlas = ExtResource("2_wy8tx")
@@ -23,14 +23,14 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wy8tx"]
-size = Vector2(16, 20)
+size = Vector2(16, 28)
 
 [node name="Key" type="RigidBody2D" unique_id=1803343518]
 collision_mask = 3
 script = ExtResource("1_wy8tx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=697514284]
-position = Vector2(-0.5, -13)
+position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_b4qnb")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1121213306]
@@ -47,7 +47,7 @@ stream = ExtResource("3_jcln5")
 [node name="Area2D" type="Area2D" parent="." unique_id=2051116350]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1128096055]
-position = Vector2(0, -10)
+position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_wy8tx")
 
 [connection signal="finished" from="PickupSound" to="." method="_on_pickup_sound_finished"]

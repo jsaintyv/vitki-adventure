@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bnft10ahwvdmf"]
+
+[ext_resource type="Texture2D" uid="uid://bdgrmnpjt2dhb" path="res://assets/items/fireCamp.png" id="1_wc8u8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_300qd"]
+atlas = ExtResource("1_wc8u8")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xf5q4"]
+atlas = ExtResource("1_wc8u8")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbqsh"]
+atlas = ExtResource("1_wc8u8")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yblnu"]
+atlas = ExtResource("1_wc8u8")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1a600"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_300qd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xf5q4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hbqsh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yblnu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 11.0
+}]
+
+[node name="FireCamp" type="Node2D" unique_id=1025183153]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2133817134]
+sprite_frames = SubResource("SpriteFrames_1a600")
+autoplay = "default"
+frame_progress = 0.8372396

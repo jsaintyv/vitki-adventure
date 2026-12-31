@@ -19,6 +19,9 @@
 [ext_resource type="PackedScene" uid="uid://b68ecqbftvyxp" path="res://scenes/orc_tower.tscn" id="17_4dgqk"]
 [ext_resource type="Texture2D" uid="uid://comwfiq2ssmls" path="res://assets/map/orcSkulls.png" id="18_a1rcq"]
 [ext_resource type="Texture2D" uid="uid://dekp8jmfrbc3s" path="res://assets/items/spikes_trap.png" id="19_a1rcq"]
+[ext_resource type="Texture2D" uid="uid://2jniox3pbw1w" path="res://assets/items/orcDomeTent.png" id="20_y6xhu"]
+[ext_resource type="Texture2D" uid="uid://c3xvmwdlcmb1i" path="res://assets/items/peonOrcTent.png" id="21_lk2t8"]
+[ext_resource type="PackedScene" uid="uid://bnft10ahwvdmf" path="res://scenes/fire_camp.tscn" id="22_lk2t8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bswci"]
 texture = ExtResource("5_xjsjl")
@@ -3259,13 +3262,12 @@ sources/2 = SubResource("TileSetAtlasSource_l36sk")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a1rcq"]
 size = Vector2(158, 18)
 
-[node name="Chapter3" type="Node2D" unique_id=669277460]
+[node name="Chapter4OrcCamp" type="Node2D" unique_id=669277460]
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=812881502]
 scale = Vector2(0.8, 0.8)
-scroll_scale = Vector2(1.1, 1.1)
 scroll_offset = Vector2(-749.19995, -15)
-repeat_size = Vector2(2688, 1512)
+repeat_size = Vector2(2688, 0)
 repeat_times = 10
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=573332330]
@@ -3321,14 +3323,81 @@ position = Vector2(420, 60)
 [node name="Gold3" parent="AllGolds" unique_id=63027277 instance=ExtResource("10_fv8hu")]
 position = Vector2(1024, -280)
 
-[node name="Gold4" parent="AllGolds" unique_id=1179739649 instance=ExtResource("10_fv8hu")]
-position = Vector2(1750, 60)
-
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=307502893]
 stream = ExtResource("11_220mg")
 autoplay = true
 bus = &"Music"
 parameters/looping = true
+
+[node name="Camp" type="Node" parent="." unique_id=1270086960]
+
+[node name="OrcDomeTent" type="Sprite2D" parent="Camp" unique_id=1059596790]
+position = Vector2(3290, -39)
+texture = ExtResource("20_y6xhu")
+
+[node name="PeonOrcTent" type="Sprite2D" parent="Camp" unique_id=582103177]
+position = Vector2(2231, 20.999998)
+scale = Vector2(0.21394454, 0.19513206)
+texture = ExtResource("21_lk2t8")
+
+[node name="PeonOrcTent4" type="Sprite2D" parent="Camp" unique_id=1775295978]
+position = Vector2(1709, 23)
+scale = Vector2(0.21394454, 0.19513206)
+texture = ExtResource("21_lk2t8")
+flip_h = true
+
+[node name="PeonOrcTent5" type="Sprite2D" parent="Camp" unique_id=1210782721]
+position = Vector2(2708.9998, 23)
+scale = Vector2(0.21394454, 0.19513206)
+texture = ExtResource("21_lk2t8")
+flip_h = true
+
+[node name="PeonOrcTent2" type="Sprite2D" parent="Camp" unique_id=1887741869]
+position = Vector2(2059, 22)
+scale = Vector2(0.16124353, 0.14377065)
+texture = ExtResource("21_lk2t8")
+
+[node name="PeonOrcTent3" type="Sprite2D" parent="Camp" unique_id=187135329]
+position = Vector2(1887.0001, 20.999996)
+scale = Vector2(0.16124353, 0.14377065)
+texture = ExtResource("21_lk2t8")
+flip_h = true
+
+[node name="PeonOrcTent6" type="Sprite2D" parent="Camp" unique_id=1148532446]
+position = Vector2(2874, 5)
+scale = Vector2(0.16124353, 0.14377065)
+texture = ExtResource("21_lk2t8")
+flip_h = true
+
+[node name="OrcSkulls3" type="Sprite2D" parent="Camp" unique_id=2044683375]
+position = Vector2(2333, 53)
+texture = ExtResource("18_a1rcq")
+
+[node name="OrcSkulls4" type="Sprite2D" parent="Camp" unique_id=1237732290]
+position = Vector2(1603, 50)
+texture = ExtResource("18_a1rcq")
+
+[node name="OrcSkulls5" type="Sprite2D" parent="Camp" unique_id=1370586123]
+position = Vector2(1603, 50)
+texture = ExtResource("18_a1rcq")
+
+[node name="OrcSkulls6" type="Sprite2D" parent="Camp" unique_id=1726232691]
+position = Vector2(3124, 25.000002)
+scale = Vector2(0.9, 0.9479167)
+texture = ExtResource("18_a1rcq")
+
+[node name="OrcSkulls7" type="Sprite2D" parent="Camp" unique_id=1618367069]
+position = Vector2(3279, 48)
+texture = ExtResource("18_a1rcq")
+
+[node name="FireCamp" parent="Camp" unique_id=1025183153 instance=ExtResource("22_lk2t8")]
+position = Vector2(2994, 62)
+
+[node name="FireCamp2" parent="Camp" unique_id=89908745 instance=ExtResource("22_lk2t8")]
+position = Vector2(1864, 57)
+
+[node name="FireCamp3" parent="Camp" unique_id=1098593430 instance=ExtResource("22_lk2t8")]
+position = Vector2(2069, 59)
 
 [node name="enemies" type="Node2D" parent="." unique_id=1208158583]
 
@@ -3342,7 +3411,8 @@ position = Vector2(900, 88)
 position = Vector2(1300, 88)
 
 [node name="Exit" type="Area2D" parent="." unique_id=1169357767]
-position = Vector2(2010, 61)
+position = Vector2(3613.0002, 58)
+rotation = -3.1223643
 script = ExtResource("13_08ryk")
 
 [node name="Key" parent="." unique_id=1922710871 instance=ExtResource("14_p0yfc")]
@@ -3357,14 +3427,8 @@ position = Vector2(972, -86)
 [node name="Mana3" parent="." unique_id=365239354 instance=ExtResource("15_u1yp3")]
 position = Vector2(1026, -86)
 
-[node name="Mana4" parent="." unique_id=1434473511 instance=ExtResource("15_u1yp3")]
-position = Vector2(2016, -58)
-
-[node name="Mana5" parent="." unique_id=185240141 instance=ExtResource("15_u1yp3")]
-position = Vector2(2072, -57)
-
 [node name="Door" parent="." unique_id=1539584227 instance=ExtResource("16_kbuw4")]
-position = Vector2(2674, -25)
+position = Vector2(3613, 35)
 metadata/scene = "chapter3.tscn"
 
 [node name="OrcTowers" parent="." unique_id=648441791 instance=ExtResource("17_4dgqk")]
