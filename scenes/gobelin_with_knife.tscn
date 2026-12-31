@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://dnktuwsrxfv78"]
+
+[ext_resource type="Script" uid="uid://cownuh0pku35n" path="res://scripts/gobelin_with_knife.gd" id="1_lnfks"]
+[ext_resource type="Texture2D" uid="uid://tyv08aw4adcg" path="res://assets/characters/enemy.png" id="1_o21fl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gl1o6"]
+atlas = ExtResource("1_o21fl")
+region = Rect2(640, 640, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y3vyi"]
+atlas = ExtResource("1_o21fl")
+region = Rect2(768, 640, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hurpg"]
+atlas = ExtResource("1_o21fl")
+region = Rect2(896, 640, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o21fl"]
+atlas = ExtResource("1_o21fl")
+region = Rect2(0, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lnfks"]
+atlas = ExtResource("1_o21fl")
+region = Rect2(768, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_esf8q"]
+atlas = ExtResource("1_o21fl")
+region = Rect2(0, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncv81"]
+atlas = ExtResource("1_o21fl")
+region = Rect2(128, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vnu0"]
+atlas = ExtResource("1_o21fl")
+region = Rect2(256, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apy5l"]
+atlas = ExtResource("1_o21fl")
+region = Rect2(384, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_438gq"]
+atlas = ExtResource("1_o21fl")
+region = Rect2(512, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wajmc"]
+atlas = ExtResource("1_o21fl")
+region = Rect2(640, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7tdjm"]
+atlas = ExtResource("1_o21fl")
+region = Rect2(768, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3m2jw"]
+atlas = ExtResource("1_o21fl")
+region = Rect2(0, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iuib1"]
+atlas = ExtResource("1_o21fl")
+region = Rect2(768, 384, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ncv81"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gl1o6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y3vyi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hurpg")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o21fl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lnfks")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_esf8q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ncv81")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4vnu0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apy5l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_438gq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wajmc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7tdjm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3m2jw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iuib1")
+}],
+"loop": 0,
+"name": &"launch",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lnfks"]
+size = Vector2(588, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_esf8q"]
+size = Vector2(6, 31.75)
+
+[node name="GobelinWithKnife" type="CharacterBody2D" unique_id=218927657]
+script = ExtResource("1_lnfks")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2144262118]
+position = Vector2(0, -10)
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_ncv81")
+animation = &"dead"
+autoplay = "default"
+flip_h = true
+
+[node name="SeeZoneLeft" type="Area2D" parent="." unique_id=629428089]
+position = Vector2(-8, -1)
+
+[node name="SeeZoneLeft" type="CollisionShape2D" parent="SeeZoneLeft" unique_id=327609028]
+position = Vector2(-293, -6)
+shape = SubResource("RectangleShape2D_lnfks")
+
+[node name="FootCollision" type="CollisionShape2D" parent="." unique_id=1519930939]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_esf8q")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]
+[connection signal="body_entered" from="SeeZoneLeft" to="." method="_on_see_zone_left_body_entered"]
