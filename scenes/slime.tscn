@@ -105,3 +105,11 @@ target_position = Vector2(6, 0)
 
 [node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1752297921]
 target_position = Vector2(-5, 0)
+
+[node name="RayCastRightFall" type="RayCast2D" parent="." unique_id=1555693288]
+position = Vector2(10, 7)
+target_position = Vector2(0, 6)
+
+[node name="RayCastLeftFall" type="RayCast2D" parent="." unique_id=707648464]
+position = Vector2(-11, 7)
+target_position = Vector2(0, 7)

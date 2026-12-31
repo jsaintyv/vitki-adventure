@@ -10,6 +10,8 @@ var killed = false
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var kill_zone_shape: CollisionShape2D = $KillZone/KZCollisiion
 @onready var axe_damage_sound: AudioStreamPlayer2D = $AxeDamageSound
+@onready var ray_cast_right_fall: RayCast2D = $RayCastRightFall
+@onready var ray_cast_left_fall: RayCast2D = $RayCastLeftFall
 
 func _ready() -> void:
 	sprite.animation_finished.connect(_on_animation_finished)
@@ -39,10 +41,10 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()		
 		return
 
-	if ray_cast_right.is_colliding():
+	if ray_cast_right.is_colliding() or not ray_cast_right_fall.is_colliding():
 		direction = -1
 		sprite.flip_h = true
-	elif ray_cast_left.is_colliding():
+	elif ray_cast_left.is_colliding() or not ray_cast_left_fall.is_colliding():
 		direction = 1
 		sprite.flip_h = false
 
