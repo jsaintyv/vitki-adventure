@@ -12,7 +12,7 @@ func _ready() -> void:
 	area.body_entered.connect(_on_body_entered)
 
 func _on_body_entered(body: Node2D) -> void:
-	if game_manager.exitKey and not exitInProgress:		
+	if game_manager.exitKey and not exitInProgress and body.name == "Player":		
 		exitInProgress = true		
 		%GameManager.save_mana()
 		door_sprite.play("default")
