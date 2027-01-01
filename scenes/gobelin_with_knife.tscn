@@ -120,7 +120,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lnfks"]
-size = Vector2(588, 8)
+size = Vector2(447, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_esf8q"]
 size = Vector2(6, 31.75)
@@ -132,7 +132,6 @@ script = ExtResource("1_lnfks")
 position = Vector2(0, -10)
 scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_ncv81")
-animation = &"dead"
 autoplay = "default"
 flip_h = true
 
@@ -140,7 +139,7 @@ flip_h = true
 position = Vector2(-8, -1)
 
 [node name="SeeZoneLeft" type="CollisionShape2D" parent="SeeZoneLeft" unique_id=327609028]
-position = Vector2(-293, -6)
+position = Vector2(-222.5, -6)
 shape = SubResource("RectangleShape2D_lnfks")
 
 [node name="FootCollision" type="CollisionShape2D" parent="." unique_id=1519930939]

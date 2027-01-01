@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://b0x0dwfqov6mc" path="res://sound/sfx/character/catch_air_4.ogg" id="3_koymq"]
 [ext_resource type="AudioStream" uid="uid://dg0yat7o6psue" path="res://sound/sfx/character/parry_2.ogg" id="4_a50cx"]
 [ext_resource type="AudioStream" uid="uid://b0iqajvoleu8m" path="res://sound/sfx/footsteps/splash_medium.ogg" id="5_c8kom"]
+[ext_resource type="AudioStream" uid="uid://cwmoaye5pq3fy" path="res://sound/sfx/character/arrow_hit.ogg" id="6_y3mgc"]
 
 [node name="KillZone" type="Area2D" unique_id=973510532]
 collision_mask = 2
@@ -32,6 +33,10 @@ bus = &"SFX"
 
 [node name="Splash" type="AudioStreamPlayer" parent="." unique_id=91774099]
 stream = ExtResource("5_c8kom")
+bus = &"SFX"
+
+[node name="DeathBySpike" type="AudioStreamPlayer" parent="." unique_id=1846095285]
+stream = ExtResource("6_y3mgc")
 bus = &"SFX"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

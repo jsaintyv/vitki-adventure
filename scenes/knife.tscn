@@ -13,6 +13,7 @@ size = Vector2(21.99137, 9.249962)
 script = ExtResource("1_mwwuh")
 
 [node name="KillZone" parent="." unique_id=973510532 instance=ExtResource("2_mwwuh")]
+metadata/sound = "DeathBySpike"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=725140197]
 position = Vector2(2.1083384, 0.29999268)
@@ -31,7 +32,7 @@ stream = ExtResource("3_mwwuh")
 stream = ExtResource("4_rhlpq")
 
 [node name="Timer" type="Timer" parent="." unique_id=1605945366]
-wait_time = 10.0
+wait_time = 4.0
 
 [connection signal="finished" from="TouchFire" to="." method="_on_touch_fire_finished"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
