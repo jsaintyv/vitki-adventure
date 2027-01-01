@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Bulle de pensée style manga</title>
+  <desc>Nuage de pensée blanc au contour d’encre épais, avec trois pastilles descendantes.</desc>
+  <g stroke="#24232a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#fffdf8" d="M58 154
+      C36 154 20 137 22 116
+      C23 101 32 89 46 84
+      C43 63 57 45 78 43
+      C86 25 107 17 126 23
+      C142 8 168 12 181 29
+      C204 25 224 41 226 62
+      C244 70 252 89 245 107
+      C253 126 240 145 221 148
+      C213 166 193 175 175 168
+      C161 184 137 187 120 176
+      C103 189 79 183 69 167
+      C65 162 61 158 58 154 Z"/>
+    <circle cx="74" cy="190" r="14" fill="#fffdf8"/>
+    <circle cx="50" cy="217" r="9" fill="#fffdf8"/>
+    <circle cx="34" cy="239" r="5.5" fill="#fffdf8"/>
+  </g>
+  <g fill="none" stroke="#c9cdd5" stroke-width="3" stroke-linecap="round" opacity="0.85">
+    <path d="M47 91 C51 72 65 59 84 56"/>
+    <path d="M91 39 C101 31 113 29 124 32"/>
+    <path d="M188 48 C199 53 207 61 211 72"/>
+    <path d="M191 151 C184 158 174 161 164 159"/>
+  </g>
+</svg>

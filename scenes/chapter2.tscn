@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://djo54m1cuvter" path="res://scenes/orc.tscn" id="11_l36sk"]
 [ext_resource type="Script" uid="uid://cu5dvppje7pof" path="res://scripts/exitChapter2.gd" id="13_7f4kk"]
 [ext_resource type="PackedScene" uid="uid://bdv3stnsv48vy" path="res://scenes/mana.tscn" id="14_gnl33"]
+[ext_resource type="PackedScene" uid="uid://bm167ay50aife" path="res://scenes/thought_bubble_zone.tscn" id="15_gnl33"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bswci"]
 texture = ExtResource("4_gnl33")
@@ -3240,6 +3241,9 @@ sources/2 = SubResource("TileSetAtlasSource_l36sk")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_48stv"]
 size = Vector2(60, 75)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kfkfa"]
+size = Vector2(98, 112)
+
 [node name="Chapter2" type="Node2D" unique_id=669277460]
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=812881502]
@@ -3292,15 +3296,6 @@ unique_name_in_owner = true
 
 [node name="AllGolds" type="Node" parent="." unique_id=1666644733]
 
-[node name="Label" type="Label" parent="AllGolds" unique_id=399566695]
-offset_left = -127.0
-offset_top = -76.0
-offset_right = 126.0
-offset_bottom = -5.0
-text = "Use E to cast fireball on kill enemies 
- and cute ropes"
-resize_font_to_fit = true
-
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=201672797]
 stream = ExtResource("10_48stv")
 autoplay = true
@@ -3339,5 +3334,14 @@ position = Vector2(979, 79)
 
 [node name="Mana3" parent="Manas" unique_id=1534823818 instance=ExtResource("14_gnl33")]
 position = Vector2(2693, 2)
+
+[node name="ThoughtBubbleZone2" parent="." unique_id=1165324486 instance=ExtResource("15_gnl33")]
+position = Vector2(-99, 37)
+metadata/message = "If i meet an orc. A fireball should take care of them."
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ThoughtBubbleZone2" unique_id=156183312]
+position = Vector2(-1, -7)
+shape = SubResource("RectangleShape2D_kfkfa")
+metadata/message = "It's too high to jump. Maybe I'll summon a crate.s"
 
 [connection signal="body_entered" from="Areas2D" to="Areas2D" method="_on_body_entered"]

@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://coq16cpgjff2j" path="res://scenes/slime.tscn" id="10_dywwg"]
 [ext_resource type="Script" uid="uid://c6afhnqvxcpwf" path="res://scripts/exitChapter1.gd" id="11_73gsc"]
 [ext_resource type="PackedScene" uid="uid://bdv3stnsv48vy" path="res://scenes/mana.tscn" id="14_2ujgs"]
+[ext_resource type="PackedScene" uid="uid://bm167ay50aife" path="res://scenes/thought_bubble_zone.tscn" id="15_owq3m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bswci"]
 texture = ExtResource("3_o828x")
@@ -2204,6 +2205,9 @@ sources/1 = SubResource("TileSetAtlasSource_rgmcq")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b1q2x"]
 size = Vector2(60, 75)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r7ryb"]
+size = Vector2(98, 112)
+
 [node name="Chapter1" type="Node2D" unique_id=669277460]
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=555840196]
@@ -2280,17 +2284,6 @@ position = Vector2(-226, 90)
 [node name="Gold4" parent="AllGolds" unique_id=369330194 instance=ExtResource("8_ycfrv")]
 position = Vector2(-272, 82)
 
-[node name="Label" type="Label" parent="AllGolds" unique_id=399566695]
-offset_left = -127.0
-offset_top = -76.0
-offset_right = 112.0
-offset_bottom = -21.0
-theme_override_colors/font_color = Color(0.023043936, 0.032317877, 0.40625, 1)
-text = "Press T to cast a crate
-
-Echap to display menu "
-resize_font_to_fit = true
-
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=583063498]
 stream = ExtResource("9_yt43p")
 autoplay = true
@@ -2317,5 +2310,14 @@ position = Vector2(-1217, -45)
 
 [node name="Mana3" parent="AllManas" unique_id=1305150716 instance=ExtResource("14_2ujgs")]
 position = Vector2(-363, 79)
+
+[node name="ThoughtBubbleZone2" parent="." unique_id=1165324486 instance=ExtResource("15_owq3m")]
+position = Vector2(-99, 37)
+metadata/message = "It's too high to jump. Maybe I'll summon a crate."
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ThoughtBubbleZone2" unique_id=1304225297]
+position = Vector2(-1, -7)
+shape = SubResource("RectangleShape2D_r7ryb")
+metadata/message = "It's too high to jump. Maybe I'll summon a crate.s"
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

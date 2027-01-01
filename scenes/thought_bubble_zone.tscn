@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bm167ay50aife"]
+
+[ext_resource type="Script" uid="uid://cr10xn6jday7r" path="res://thought_bubble_zone.gd" id="1_7m8x5"]
+
+[node name="ThoughtBubbleZone" type="Area2D" unique_id=1165324486]
+collision_mask = 2
+script = ExtResource("1_7m8x5")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

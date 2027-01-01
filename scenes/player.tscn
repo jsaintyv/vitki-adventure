@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c2n42tpfihpyn" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://bg4ydqmpke4h6" path="res://assets/characters/orko-banana.png" id="2_qhqgy"]
 [ext_resource type="AudioStream" uid="uid://ydkmbal4p1hx" path="res://sound/sfx/abilities/arrow_shot_4.ogg" id="3_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://bgyly86aw38ij" path="res://assets/characters/thought_bubbles.svg" id="4_dqkch"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
 atlas = ExtResource("2_qhqgy")
@@ -201,3 +202,28 @@ shape = SubResource("CircleShape2D_gkh53")
 [node name="JumpSound" type="AudioStreamPlayer2D" parent="." unique_id=1268572144]
 stream = ExtResource("3_qhqgy")
 volume_db = -30.0
+
+[node name="ThoughtBubble" type="Sprite2D" parent="." unique_id=1531451718]
+visible = false
+position = Vector2(140.19998, -92)
+scale = Vector2(1.2562499, 0.7)
+texture = ExtResource("4_dqkch")
+
+[node name="ThoughtBubbleLabel" type="RichTextLabel" parent="ThoughtBubble" unique_id=695046129]
+offset_left = -57.921787
+offset_top = -68.57143
+offset_right = 88.57144
+offset_bottom = 15.714279
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+theme_override_font_sizes/mono_font_size = 12
+text = "I need to find key"
+metadata/_edit_use_anchors_ = true
+
+[node name="ThoughtBubbleTimer" type="Timer" parent="." unique_id=264061974]
+wait_time = 5.0
+
+[connection signal="timeout" from="ThoughtBubbleTimer" to="." method="_on_thought_bubbles_timer_timeout"]

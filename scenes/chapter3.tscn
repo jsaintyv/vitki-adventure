@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://5modqm47c1lt" path="res://scenes/key.tscn" id="14_s7n15"]
 [ext_resource type="PackedScene" uid="uid://bdv3stnsv48vy" path="res://scenes/mana.tscn" id="15_j173b"]
 [ext_resource type="PackedScene" uid="uid://md8xo66rffj7" path="res://scenes/door.tscn" id="16_5i4hr"]
+[ext_resource type="PackedScene" uid="uid://bm167ay50aife" path="res://scenes/thought_bubble_zone.tscn" id="17_8hyew"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bswci"]
 texture = ExtResource("4_gnl33")
@@ -3239,6 +3240,9 @@ sources/2 = SubResource("TileSetAtlasSource_l36sk")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kebdr"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jvbci"]
+size = Vector2(98, 112)
+
 [node name="Chapter3" type="Node2D" unique_id=669277460]
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=812881502]
@@ -3290,16 +3294,6 @@ shape = SubResource("WorldBoundaryShape2D_kebdr")
 unique_name_in_owner = true
 
 [node name="AllGolds" type="Node" parent="." unique_id=1666644733]
-
-[node name="Label" type="Label" parent="AllGolds" unique_id=399566695]
-offset_left = -127.0
-offset_top = -76.0
-offset_right = 126.0
-offset_bottom = -5.0
-text = "Chapter 3
-Press E to cast a fireball, T to spawn a crate
-Reach the exit on the right"
-resize_font_to_fit = true
 
 [node name="Gold" parent="AllGolds" unique_id=96780042 instance=ExtResource("10_arbkd")]
 position = Vector2(150, 60)
@@ -3362,5 +3356,14 @@ offset_top = -103.0
 offset_right = -33.0
 offset_bottom = -80.0
 text = "Do you found the key ?"
+
+[node name="ThoughtBubbleZone2" parent="." unique_id=1165324486 instance=ExtResource("17_8hyew")]
+position = Vector2(-99, 37)
+metadata/message = "I need to rest in the refuge tower. However, I’ve forgotten where the access key is hidden.s"
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ThoughtBubbleZone2" unique_id=657433014]
+position = Vector2(93, -6)
+shape = SubResource("RectangleShape2D_jvbci")
+metadata/message = "I need to rest in the refuge tower. However, I’ve forgotten where the access key is hidden.s"
 
 [connection signal="body_entered" from="Exit" to="Exit" method="_on_body_entered"]

@@ -16,6 +16,11 @@ var switch_was_pressed = false
 var cast_timer: Timer
 var pending_crate: RigidBody2D
 
+@onready var thought_bubble: Sprite2D = $ThoughtBubble
+@onready var thought_bubble_text: RichTextLabel = $ThoughtBubble/ThoughtBubbleLabel
+@onready var thought_bubble_timer: Timer = $ThoughtBubbleTimer
+
+
 func _ready() -> void:
 	cast_timer = Timer.new()
 	cast_timer.wait_time = 0.5
@@ -198,3 +203,12 @@ func _physics_process(delta: float) -> void:
 		if collider is RigidBody2D:
 			var push_direction := -collision.get_normal()
 			collider.apply_central_impulse(push_direction * SPEED * 0.5)
+
+
+func  displayThoughtBubble(text: String) -> void:
+	thought_bubble_text.text = text
+	thought_bubble.show()
+	thought_bubble_timer.start()
+
+func _on_thought_bubbles_timer_timeout() -> void:
+	thought_bubble.hide()
